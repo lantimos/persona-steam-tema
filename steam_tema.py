@@ -83,22 +83,39 @@ def resim(kl, ad):
         y = os.path.join(kl, ad + u)
         if os.path.exists(y): return oku(y, True)
 TURLER = {'ana': 'resim', 'oyun': 'resim', 'sol': 'resim', 'oyna': 'resim', 'gecis': 'resim', 'gece': 'resim', 'oyunv': 'oyun.webm', 'anav': 'ana.webm', 'solv': 'sol.webm', 'sis': 'sis.webm', 'ozelv': 'ozel.webm', 'kostum': 'kostum.webm', 'oynav': 'oyna.webm', 'ses_hover': 'ses_hover.wav', 'ses_tik': 'ses_tik.wav', 'ses_oyna': 'ses_oyna.wav', 'ses_kostum': 'ses_kostum.wav', 'ses_bag': 'ses_bag.wav'}
-MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.webm': 'video/webm', '.wav': 'audio/wav'}
+MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.webm': 'video/webm', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2'}
 def ekler(kl):
     """Sayısı değişen resimler: sol_1, sol_2... ve takvim klasöründeki parçalar."""
     l = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(kl)) if re.fullmatch(r'sol_\d+\.(jpg|jpeg|png|webp)', f)}; t = os.path.join(kl, 'takvim')
     l.update({'gecisv_' + f[6:-5]: f for f in os.listdir(kl) if re.fullmatch(r'gecis_\d+\.webm', f)})
+    l.update({f[:-4]: f for f in os.listdir(kl) if re.fullmatch(r'ses_(tik|oyna|kostum|bag|hover|gecis|tepki)_\d+\.wav', f)})
     if os.path.isdir(t): l.update({'tk_' + os.path.splitext(f)[0]: os.path.join('takvim', f) for f in os.listdir(t) if os.path.splitext(f)[1] in MIME})
     return l
-def varlik(kl, tur):
-    if tur not in TURLER:
-        y = os.path.join(kl, ekler(kl)[tur]); return oku(y, True), MIME[os.path.splitext(y)[1]]
-    ne = TURLER[tur]; adaylar = [tur + u for u in ('.jpg', '.jpeg', '.png', '.webp')] if ne == 'resim' else [ne]
-    for a in adaylar:
+def varlik_yolu(kl, tur):
+    if tur not in TURLER: return os.path.join(kl, ekler(kl)[tur])
+    ne = TURLER[tur]
+    for a in ([tur + u for u in ('.jpg', '.jpeg', '.png', '.webp')] if ne == 'resim' else [ne]):
         y = os.path.join(kl, a)
-        if os.path.exists(y): return oku(y, True), MIME[os.path.splitext(a)[1]]
-def kostumler():
-    kok = os.path.join(BURASI, 'temalar'); l = []
+        if os.path.exists(y): return y
+def jojo_kok():
+    for y in (os.path.join(BURASI, 'jojo_varliklar'), os.path.join(os.path.dirname(BURASI), 'jojo_varliklar')):
+        if os.path.isdir(os.path.join(y, 'temalar')): return y
+    return None
+def varyasyonlar():
+    return ['persona', 'jojo'] if jojo_kok() else ['persona']
+def varyasyon_kok(var='persona'):
+    return jojo_kok() if var == 'jojo' and jojo_kok() else BURASI
+def varyasyon_oku():
+    y = os.path.join(BURASI, 'varyasyon.txt')
+    v = oku(y).strip().lower() if os.path.exists(y) else 'persona'
+    return v if v in varyasyonlar() else 'persona'
+def varyasyon_yaz(v):
+    with open(os.path.join(BURASI, 'varyasyon.txt'), 'w', encoding='utf8') as f: f.write(v)
+def secili_dosya(var='persona'):
+    return os.path.join(BURASI, 'secili.txt' if var == 'persona' else f'secili_{var}.txt')
+def kostumler(var='persona'):
+    kok = os.path.join(varyasyon_kok(var), 'temalar'); l = []
+    if not os.path.isdir(kok): return l
     for ad in sorted(os.listdir(kok)):
         kl = os.path.join(kok, ad)
         if not os.path.isdir(kl) or not resim(kl, 'ana'): continue
@@ -109,8 +126,18 @@ def kostumler():
         l.append((ad, b, kl))
     return sorted(l, key=lambda x: x[1].get('sira', 99))
 
+def son_kostum(var):
+    adlar = [k[0] for k in kostumler(var)]; sf = secili_dosya(var); a = oku(sf).strip() if os.path.exists(sf) else ''
+    return a if a in adlar else adlar[0] if adlar else ''
+def varyasyonu(ad, yoksa): return next((v for v in varyasyonlar() if any(k[0] == ad for k in kostumler(v))), yoksa)
+
 def ses_ayari():
     y = os.path.join(BURASI, 'ses.txt'); return 0 if os.path.exists(y) and oku(y).strip() == '0' else 1
+def ses_duzeyleri():
+    """Ses ayarı panelindeki seviyeler, yüzde olarak."""
+    try: b = json.loads(oku(os.path.join(BURASI, 'ses_ayari.json')))
+    except (OSError, ValueError): return {}
+    return {k: v for k, v in b.items() if isinstance(v, (int, float))} if isinstance(b, dict) else {}
 def bag_oku():
     """Oyunların son görülen seviyesi. Silersen kayıt baştan başlar."""
     try: b = json.loads(oku(os.path.join(BURASI, 'bag.json')))
@@ -120,42 +147,98 @@ def bag_yaz(b):
     y = os.path.join(BURASI, 'bag.json'); g = y + '.yeni'
     with open(g, 'w', encoding='utf8') as f: json.dump(b, f, ensure_ascii=False)
     os.replace(g, y)
-def giydir(hat, secili, ana):
-    d = hat.js(oku(os.path.join(BURASI, 'tema.js')))
-    if d != 'yuklendi': return d
-    buyuk = hat.js('innerWidth>=700&&innerHeight>=420')
-    for ad, bilgi, res in kostumler():
+PARCA = 192 * 1024          # 3'e bölünür: her parça kendi başına çözülür, pencere hiç uzun süre beklemez
+def tarot_varliklari(var):
+    """Fal kartları, karakterler, replikler ve rank up sahneleri."""
+    fal = os.path.join(varyasyon_kok(var), 'tarot'); l = []; laf = {}
+    if not os.path.isdir(fal): return l, laf
+    dosyalar = lambda k: sorted(os.listdir(k)) if os.path.isdir(k) else ()
+    l += [(('ses' if f == 'ses_karistir.wav' else os.path.splitext(f)[0]), os.path.join(fal, f)) for f in dosyalar(fal)]
+    for tur in ('kart', 'kisi'):                                                      # tarot/kisi/<tema>/07.webp, tarot/kart/<tema>/07.webp ve arka.webp
+        for tema in dosyalar(os.path.join(fal, tur)):
+            for f in dosyalar(os.path.join(fal, tur, tema)):
+                if m := re.match(r'(\d+|arka)', f): l.append((f'{tur}_{tema}_{int(m[1]) if m[1].isdigit() else m[1]}', os.path.join(fal, tur, tema, f)))
+    for tema in dosyalar(os.path.join(fal, 'ses')):                                   # tarot/ses/<tema>/7_1.ogg, bag.ogg, max.ogg
+        for f in dosyalar(os.path.join(fal, 'ses', tema)):
+            if m := re.fullmatch(r'(\d+_(?:\d+|t)|bag|max)\.(ogg|wav|m4a|mp3)', f): l.append((f'dil_{tema}_{m[1]}', os.path.join(fal, 'ses', tema, f)))
+    rk = os.path.join(fal, 'rank'); rkb = {}                                          # tarot/rank/<tema>/film.webm, ses.wav, rk.json ve yazı tipleri
+    for f in dosyalar(rk):
+        y = os.path.join(rk, f)
+        if f.endswith('.woff2'): l.append(('rkfont_' + f[:-6], y)); continue
+        if not os.path.isdir(y): continue
+        l += [(f'rk_{f}_{os.path.splitext(g)[0]}', os.path.join(y, g)) for g in dosyalar(y)]
+        try: rkb[f] = json.loads(oku(os.path.join(y, 'rk.json')))
+        except (OSError, ValueError) as e: soyle(f'tarot/rank/{f}/rk.json okunamadı:', e)
+    try:
+        laf = json.loads(oku(os.path.join(fal, 'laflar.json'))); laf = laf if isinstance(laf, dict) else {}
+    except OSError: pass
+    except ValueError as e: soyle('tarot/laflar.json bozuk, atlıyorum:', e)
+    laf['rk'] = rkb
+    return [(t, y) for t, y in l if os.path.isfile(y) and os.path.splitext(y)[1].lower() in MIME and os.path.getsize(y) <= 8_000_000], laf
+def liste_yap(var, secili, ana, buyuk):
+    """[(öncelik, tema, tür, dosya)]: 0 ilk karede lazım, 1 seçili kostümün geri kalanı, 2 ötekiler, 3 fal ve rank up."""
+    l = []
+    for ad, bilgi, res in kostumler(var):
         for t in [*TURLER, *(ekler(res) if ana and buyuk else ())]:
             # film ve sesler sadece ana pencereye gider; menülere hiçbir şey, sohbete yalnızca resim
             if (not buyuk and (t != 'ana' or bilgi.get('renk'))) or (not ana and t not in ('ana', 'oyun', 'sol')): continue
-            v = varlik(res, t)
-            if not v: continue
-            m = base64.b64encode(v[0]).decode()
-            for i in range(0, len(m), 400_000): hat.js(f'__zx.parca({json.dumps(ad)},"{t}","{m[i:i+400_000]}","{v[1]}")')
-        hat.js(f'__zx.ekle({json.dumps(ad)},{json.dumps(bilgi)})', True)
-    fal = os.path.join(BURASI, 'tarot')
-    if ana and buyuk and os.path.isdir(fal):
-        kisi = os.path.join(fal, 'kisi'); l = [(('ses' if f.endswith('.wav') else os.path.splitext(f)[0]), os.path.join(fal, f)) for f in sorted(os.listdir(fal))]
-        for tur, kok in (('kisi', kisi), ('kart', os.path.join(fal, 'kart'))):        # tarot/kisi/<tema>/07.webp, tarot/kart/<tema>/07.webp ve arka.webp
-            for tema in (sorted(os.listdir(kok)) if os.path.isdir(kok) else ()):
-                if os.path.isdir(os.path.join(kok, tema)): l += [(f'{tur}_{tema}_{int(m[1]) if m[1].isdigit() else m[1]}', os.path.join(kok, tema, f)) for f in sorted(os.listdir(os.path.join(kok, tema))) if (m := re.match(r'(\d+|arka)', f))]
-        try: laf = json.loads(oku(os.path.join(fal, 'laflar.json'))); hat.js(f'__zx.parca("ortak","laflar","{base64.b64encode(json.dumps(laf).encode()).decode()}","")') if isinstance(laf, dict) else None
-        except OSError: pass
-        except ValueError as e: soyle('tarot/laflar.json bozuk, atlıyorum:', e)
-        for ad, y in l:
-            u = os.path.splitext(y)[1].lower()
-            if u not in MIME or os.path.getsize(y) > 8_000_000: continue
-            m = base64.b64encode(oku(y, True)).decode()
-            for i in range(0, len(m), 400_000): hat.js(f'__zx.parca("ortak",{json.dumps(ad)},"{m[i:i+400_000]}","{MIME[u]}")')
-        hat.js('__zx.ortak()')
+            y = varlik_yolu(res, t)
+            if y: l.append((0 if t == 'ana' or not ana or ad == secili and (t in ('oyun', 'sol') or t.startswith('sol_')) else 1 if ad == secili else 2, ad, t, y))
+    laf = {}
+    if ana and buyuk:
+        t, laf = tarot_varliklari(var); l += [(3, 'ortak', a, y) for a, y in t]
     for u in ('font.ttf', 'font.otf', 'font.woff2'):
-        y = os.path.join(BURASI, u)
-        if os.path.exists(y):
-            try: hat.js(f'__zx.font("{base64.b64encode(oku(y, True)).decode()}")', True)
-            except RuntimeError as e: soyle('yazı tipi yüklenmedi:', e)
-            break
-    if ana: hat.js(f'__zx.baglar({json.dumps(bag_oku())})')
-    return hat.js(f'__zx.basla({json.dumps(secili)},{json.dumps(ana)},{ses_ayari()})')
+        if os.path.exists(os.path.join(BURASI, u)): l.append((0, 'ortak', 'zxfont', os.path.join(BURASI, u))); break
+    return sorted(l, key=lambda x: x[0]), laf
+def anahtar(y):
+    b = os.stat(y); return f'{os.path.relpath(y, os.path.dirname(BURASI))}|{b.st_mtime_ns}|{b.st_size}'
+def yolla_varlik(hat, y, k):
+    """Bir dosyayı pencereye lokma lokma verir. Her lokmadan sonra durur ki araya başka iş girebilsin."""
+    v = oku(y, True)
+    for i in range(0, len(v), PARCA): hat.js(f'__zx.parca({json.dumps(k)},"{base64.b64encode(v[i:i + PARCA]).decode()}")'); yield
+    u = os.path.splitext(y)[1].lower(); hat.js(f'__zx.bitir({json.dumps(k)},"{MIME.get(u, "font/ttf")}",{json.dumps(u in (".wav", ".ogg", ".m4a", ".mp3", ".ttf", ".otf", ".woff2"))})', True); yield
+def giydir(hat, secili, ana, var='persona'):
+    """Temayı ilk kare için gerekenlerle hemen giydirir; kalanı arkadan getirecek üreteci de verir."""
+    d = hat.js(oku(os.path.join(BURASI, 'tema.js')))
+    if d != 'yuklendi': return d, None
+    hat.js(f'__zx.varyasyon({json.dumps(var)},{json.dumps(varyasyonlar())})')
+    buyuk = hat.js('innerWidth>=700&&innerHeight>=420'); l, laf = liste_yap(var, secili, ana, buyuk); l = [(o, ad, t, y, anahtar(y)) for o, ad, t, y in l]
+    var_olan = set(hat.js('__zx.depoda()'))
+    for o, ad, t, y, k in l:
+        if o == 0 and k not in var_olan:
+            for _ in yolla_varlik(hat, y, k): pass
+            var_olan.add(k)
+    hat.js(f'__zx.laflar({json.dumps(laf)})')
+    hat.js(f'__zx.bagla({json.dumps([(ad, t, k) for _, ad, t, _, k in l if k in var_olan])})')
+    for ad, bilgi, _ in kostumler(var): hat.js(f'__zx.ekle({json.dumps(ad)},{json.dumps(bilgi)},{json.dumps(var)})', True)
+    hat.js(f'__zx.sonlar({json.dumps({v: son_kostum(v) for v in varyasyonlar()})})')
+    if ana:
+        hat.js('__zx.dizinle()', True); hat.js(f'__zx.baglar({json.dumps(bag_oku())})'); hat.js(f'__zx.sesler({json.dumps(ses_duzeyleri())})')
+    d = hat.js(f'__zx.basla({json.dumps(secili)},{json.dumps(ana)},{ses_ayari()})')
+    def kalani():
+        gorulen = {k for *_, k in l}
+        for o, ad, t, y, k in l:
+            if k in var_olan: continue
+            try: yield from yolla_varlik(hat, y, k)
+            except OSError: continue
+            var_olan.add(k); hat.js(f'__zx.bagla({json.dumps([(ad, t, k)])})'); yield
+        for v in varyasyonlar():                                                      # öteki varyasyon da burada hazır beklesin: geçiş kostüm değiştirmek kadar hafif olur
+            if v == var: continue
+            q, laf2 = liste_yap(v, son_kostum(v), ana, buyuk); bag = []
+            for _, ad, t, y in q:
+                try: k = anahtar(y)
+                except OSError: continue
+                gorulen.add(k)
+                if k not in var_olan:
+                    try: yield from yolla_varlik(hat, y, k)
+                    except OSError: continue
+                    var_olan.add(k)
+                bag.append((ad, t, k))
+            for i in range(0, len(bag), 60): hat.js(f'__zx.bagla({json.dumps(bag[i:i + 60])})'); yield
+            hat.js(f'__zx.laflar({json.dumps(laf2)})'); yield
+            for ad, bilgi, _ in kostumler(v): hat.js(f'__zx.ekle({json.dumps(ad)},{json.dumps(bilgi)},{json.dumps(v)})', True); yield
+        hat.js(f'__zx.depoTemizle({json.dumps(sorted(gorulen))})'); yield
+    return d, kalani()
 
 # ---- Windows tarafı
 def calistir(*a): return subprocess.run(a, capture_output=True, text=True, errors='replace', **GIZLI).stdout
@@ -243,9 +326,9 @@ class Pencere(threading.Thread):
     def run(s):
         while not s.dur and s.kotu < 6:
             try: s.calis()
-            except HATA as e:
+            except Exception as e:
                 if not s.dur and not s.o.dur:
-                    if s.hazir is None: s.kotu += 1; soyle('pencere atlandı:', s.ad[:40], str(e)[:120])
+                    if s.hazir is None: s.kotu += 1; soyle('pencere atlandı:', s.ad[:40], type(e).__name__, str(e)[:160])
             s.hazir = False
             if s.h: s.h.kapat()
             time.sleep(.6)
@@ -253,33 +336,60 @@ class Pencere(threading.Thread):
         o = s.o; surum = o.surum; s.hazir = None
         s.h = h = Hat(s.x['webSocketDebuggerUrl'], 3600)       # donmuş pencere uyanınca cevap verir, sabırla bekle
         if h.js('document.readyState') != 'complete' or not h.js('document.body&&document.body.children.length&&document.styleSheets.length'): s.hazir = False; return
-        d = giydir(h, o.secili, s.ana); s.hazir = True
-        if s.ana: soyle('[Steam]', d); s.boyalari_cek()
-        h.kulak(); giyen = o.secili; son = time.time(); cop = True; verilen = None
+        while not s.dur:
+            surum = o.surum; d, kalan = giydir(h, o.secili, s.ana, o.var); s.hazir = True
+            if kalan is None: raise RuntimeError(d)
+            if s.ana: soyle('[Steam]', d, f'({o.var})')
+            if not s.isle(h, o, surum, kalan) or not s.ana: return      # ana pencere varyasyon değişince aynı bağlantıdan devam eder
+    def isle(s, h, o, surum, kalan):
+        """Pencere kapanana ya da tema yenilenene kadar döner. Aynı bağlantıdan yeniden giydirilecekse True verir."""
+        h.kulak(); giyen = o.secili; son = time.time(); cop = True; verilen = None; boyaci = None; basi = time.time(); sakin = 0; varyasyon_basi = o.var
         while not s.dur and o.surum == surum:
-            if giyen != o.secili: giyen = o.secili; h.yolla_js(f'window.__zx&&__zx.giy({json.dumps(giyen)})')
+            if giyen != o.secili and (not kalan or o.var == varyasyon_basi): giyen = o.secili; sakin = time.time() + 1.2; h.yolla_js(f'window.__zx&&__zx.giy({json.dumps(giyen)})')
             if s.ana and o.hava is not verilen: verilen = o.hava; h.yolla_js(f'window.__zx&&__zx.hava({json.dumps(verilen)})')
-            e = h.olay(1)
+            if s.ana and not boyaci and o.istek and time.time() > sakin:                  # bir menü renk istiyor
+                a = o.istek.pop(); boyaci = s.boya_cek(h, o, *a) if a not in o.boyalar else None
+            is_var = boyaci or kalan
+            if is_var:
+                bit = time.time() + .012
+                try:
+                    while time.time() < bit: next(is_var)
+                except StopIteration:
+                    if boyaci: boyaci = None
+                    else:
+                        kalan = None
+                        if s.ana: soyle(f'hepsi yüklendi, {time.time() - basi:.1f} sn', sessiz=True)
+            e = h.olay(.014 if is_var else 1)
             if e:
-                if e.get('bitti'): return                      # pencere yenilenmiş, baştan giydir
+                if e.get('bitti'): return False                      # pencere yenilenmiş, baştan giydir
                 h.kulak()
                 if e.get('ses') is not None: open(os.path.join(BURASI, 'ses.txt'), 'w', encoding='utf8').write(str(e['ses']))
+                if isinstance(e.get('sesler'), dict):
+                    with open(os.path.join(BURASI, 'ses_ayari.json'), 'w', encoding='utf8') as f: json.dump(e['sesler'], f)
+                if e.get('olcum'): soyle('ölçüm', json.dumps(e['olcum'], ensure_ascii=False), sessiz=True)
                 if e.get('bag'): bag_yaz({**bag_oku(), **e['bag']})
-                if e.get('ad') and e['ad'] != o.secili: giyen = e['ad']; o.sec(e['ad'], s)
+                if e.get('varyasyon') and e['varyasyon'] != o.var:
+                    o.varyasyon_degis(e['varyasyon'], s); return True
+                if e.get('ad') and e['ad'] != o.secili: giyen = e['ad']; sakin = time.time() + 1.2; o.sec(e['ad'], s)
                 if e.get('s') is not None: h.yolla_js(f'window.__zx&&__zx.giydir({json.dumps(o.boya(e["kostum"], e["s"]))},{json.dumps(e["kostum"])})')
             if time.time() - son > 5:
                 son = time.time()
-                if h.js('window.__zx?__zx.nabiz():null') is None: return
+                if h.js('window.__zx?__zx.nabiz():null') is None: return False
                 if s.ana: s.bak()
-                if cop: cop = False; h.sor('HeapProfiler.collectGarbage')      # hazırlıktan kalan çöpü attır
-    def boyalari_cek(s):
-        """Ana pencereden her kostümün boyalı kurallarını alır; menüler sonra bunu kullanır."""
-        n = s.h.js('__zx.stil()'); yeni = {}
-        for ad, _, _ in kostumler(): yeni[ad] = [(frozenset(c.split()), k) for c, k in json.loads(s.h.js(f'__zx.tumu({json.dumps(ad)})') or '[]')]
-        s.o.boyalar = yeni; s.o.stil = n; s.o.boyahazir.set()
+                if cop and not is_var: cop = False; h.sor('HeapProfiler.collectGarbage')      # hazırlıktan kalan çöpü attır
+        return s.ana and not s.dur
+    def boya_cek(s, h, o, var, ad):
+        """Bir kostümün boyalı kurallarını ana pencereden avuç avuç alır; menüler bunu kullanır."""
+        i = 0; l = []
+        while i >= 0:
+            c = json.loads(h.js(f'__zx.tumu({json.dumps(ad)},{i})'))
+            if not c: return
+            i, q = c; l += [(frozenset(a.split()), b) for a, b in q]; yield
+        o.stil = h.js('__zx.stil()')
+        with o.kosul: o.boyalar[(var, ad)] = l; o.kosul.notify_all()
     def bak(s):
         o = s.o; du = json.loads(s.h.js('__zx.durum()')); ad = 'iskelet_oyun.json' if du['oyunSayfasi'] else 'iskelet.json'
-        if s.h.js('__zx.stil()') != o.stil: s.boyalari_cek()
+        if o.stil and s.h.js('__zx.stil()') != o.stil: o.stil = 0; o.boyalar.clear()      # Steam yeni stil yükledi, sırası gelince baştan alınır
         if ad not in o.yazilan and du['sol']:
             o.yazilan.add(ad); open(os.path.join(BURASI, ad), 'w', encoding='utf8').write(s.h.js('__zx.iskelet()')); soyle('durum', json.dumps(du), 'kare hızı', s.h.js('__zx.kare()', True), sessiz=True)
 
@@ -313,24 +423,44 @@ class Hava(threading.Thread):
                 if s.o.dur: return
                 time.sleep(1)
 class Ofis:
-    def __init__(s, secili): s.hava = None; s.secili = secili; s.pencereler = {}; s.boyalar = {}; s.stil = 0; s.boyahazir = threading.Event(); s.surum = 0; s.dur = False; s.yazilan = set()
+    def __init__(s, secili, var='persona'): s.var = var; s.hava = None; s.secili = secili; s.pencereler = {}; s.boyalar = {}; s.stil = 0; s.kosul = threading.Condition(); s.istek = set(); s.surum = 0; s.dur = False; s.yazilan = set()
     def boya(s, ad, siniflar):
-        s.boyahazir.wait(30); k = set(siniflar); return '\n'.join(q for c, q in s.boyalar.get(ad, []) if not c or not c.isdisjoint(k))
+        k = set(siniflar); a = (varyasyonu(ad, s.var), ad)
+        if a not in s.boyalar: s.istek.add(a)
+        with s.kosul: s.kosul.wait_for(lambda: a in s.boyalar or s.dur, 30)
+        return '\n'.join(q for c, q in s.boyalar.get(a, []) if not c or not c.isdisjoint(k))
     def sec(s, ad, kimden):
+        v = varyasyonu(ad, s.var)
+        if v != s.var: s.var = v; varyasyon_yaz(v); soyle('varyasyon:', v)
         s.secili = ad; soyle('kostüm:', ad)
         for p in list(s.pencereler.values()):
             if p is not kimden and p.hazir:
                 try: p.h.yolla_js(f'window.__zx&&__zx.giy({json.dumps(ad)})')
                 except HATA: pass
+    def varyasyon_degis(s, yeni, kimden=None):
+        if yeni not in varyasyonlar(): return
+        adlar = [k[0] for k in kostumler(yeni)]
+        if not adlar: return
+        sf = secili_dosya(yeni); son_ad = oku(sf).strip() if os.path.exists(sf) else ''
+        s.var = yeni; varyasyon_yaz(yeni); s.secili = son_ad if son_ad in adlar else adlar[0]
+        s.yazilan.clear(); s.surum += 1
+        soyle(f'varyasyon: {yeni} ({s.secili})')
+        for p in list(s.pencereler.values()):
+            if p is kimden: continue
+            try: p.kes()
+            except HATA: pass
 
-def imza():
+def imza(var='persona'):
     l = {}
-    for kok, _, ds in os.walk(BURASI):
-        if '_gecici' in kok or '__pycache__' in kok: continue
-        for f in ds:
-            if f.endswith(('.js', '.py', '.jpg', '.jpeg', '.png', '.webp', '.webm', '.wav', '.ttf', '.otf', '.woff2')) and f != 'foto.png' or f in ('ayar.json', 'hava.json', 'laflar.json'):
-                try: l[os.path.join(kok, f)] = os.stat(os.path.join(kok, f)).st_mtime_ns
-                except OSError: pass
+    kokler = [BURASI]
+    if jojo_kok() and jojo_kok() != BURASI: kokler.append(jojo_kok())
+    for taban in kokler:
+        for kok, _, ds in os.walk(taban):
+            if '_gecici' in kok or '__pycache__' in kok: continue
+            for f in ds:
+                if f.endswith(('.js', '.py', '.jpg', '.jpeg', '.png', '.webp', '.webm', '.wav', '.ogg', '.m4a', '.mp3', '.ttf', '.otf', '.woff2')) and f != 'foto.png' or f in ('ayar.json', 'hava.json', 'laflar.json', 'rk.json'):
+                    try: l[os.path.join(kok, f)] = os.stat(os.path.join(kok, f)).st_mtime_ns
+                    except OSError: pass
     return l
 def acik_kapi():
     """Steam zaten bizim kapımızla açıldıysa numarasını bulur, kapatıp açmaya gerek kalmaz."""
@@ -372,13 +502,14 @@ def main():
                 if acik_mi(): soyle('Steam kapanmadı. Elle kapatıp tekrar dene.'); return
                 time.sleep(2)
             port = bos_port(); subprocess.Popen([exe, '-cef-enable-debugging', '-devtools-port', str(port), *(['-silent'] if '--arkada' in sys.argv else [])], cwd=os.path.dirname(exe)); soyle('Steam açılıyor, bekliyorum...')
-    sf = os.path.join(BURASI, 'secili.txt'); adlar = [k[0] for k in kostumler()]
+    var = varyasyon_oku(); sf = secili_dosya(var); adlar = [k[0] for k in kostumler(var)]
+    if not adlar: var = 'persona'; sf = secili_dosya(var); adlar = [k[0] for k in kostumler(var)]
     if not adlar: soyle('temalar klasöründe "ana" resmi olan kostüm yok.'); return
     son_ad = oku(sf).strip() if os.path.exists(sf) else ''
-    o = Ofis(son_ad if son_ad in adlar else adlar[0]); bekci = Bekci(port)
+    o = Ofis(son_ad if son_ad in adlar else adlar[0], var); bekci = Bekci(port)
     if not deneme: bekci.start()
     Hava(o).start()
-    baslangic = time.time(); cevap = 0; eski = imza(); degisim = 0; bekleyen = None; imzabak = 0; yazildi = son_ad; cik = 0
+    baslangic = time.time(); cevap = 0; eski = imza(o.var); degisim = 0; bekleyen = None; imzabak = 0; yazildi = o.secili; yazilan_var = o.var; cik = 0
     try:
         while True:
             t = tus(); simdi = time.time()
@@ -389,13 +520,14 @@ def main():
                     try: h = Hat(a.x['webSocketDebuggerUrl'], 6); open(os.path.join(BURASI, 'foto.png'), 'wb').write(base64.b64decode(h.sor('Page.captureScreenshot', format='png')['data'])); h.kapat(); o.yazilan.clear(); soyle('foto.png kaydedildi')
                     except HATA as e: soyle('fotoğraf çekilemedi, Steam penceresi önde olsun:', e)
             if t == 'r': soyle(f'Steam toplam {steam_ram()} MB, temalı pencere {sum(bool(p.hazir) for p in o.pencereler.values())}')
-            if bekci.alarm: soyle(f'!!! {bekci.alarm}. Steam\'i kapatıyorum.'); subprocess.Popen([exe, '-shutdown']); uyar(f'{bekci.alarm}.\n\nGüvenlik için Steam kapatıldı. Tanımadığın bir program görüyorsan Claude\'a sor.'); return
-            if o.secili != yazildi: yazildi = o.secili; open(sf, 'w', encoding='utf8').write(yazildi)
+            if bekci.alarm: soyle(f'!!! {bekci.alarm}. Steam\'i kapatıyorum.'); subprocess.Popen([exe, '-shutdown']); uyar(f'{bekci.alarm}.\n\nGüvenlik için Steam kapatıldı. Tanımadığın bir program görüyorsan kontrol et.'); return
+            if o.var != yazilan_var: yazilan_var = o.var; yazildi = o.secili; open(secili_dosya(o.var), 'w', encoding='utf8').write(yazildi)
+            elif o.secili != yazildi: yazildi = o.secili; open(secili_dosya(o.var), 'w', encoding='utf8').write(yazildi)
             # dosya güncellendi mi: yazma bitsin diye 1,5 sn bekle, sonra kendini yenile
-            if simdi - imzabak > 1:
-                imzabak = simdi; y = imza()
+            if simdi - imzabak > 2:
+                imzabak = simdi; y = imza(o.var)
                 if y != eski:
-                    if degisim and y == bekleyen and simdi - degisim > 1.5:
+                    if degisim and y == bekleyen and simdi - degisim > 1.8:
                         py = os.path.abspath(__file__); pydegisti = y.get(py) != eski.get(py); eski = y; degisim = 0
                         try:
                             if pydegisti: compile(oku(py), py, 'exec'); soyle('Program güncellendi, yeniden başlıyor. Steam açık kalıyor.'); cik = YENIDEN; return cik
@@ -429,7 +561,7 @@ if __name__ == '__main__':
     n = otekileri_kapat() if WIN else 0
     tutulan = tut() if WIN else None
     gunluk = open(os.path.join(BURASI, 'kayit.txt'), 'a' if '--devam' in sys.argv else 'w', encoding='utf8')
-    soyle(f'Başladı, sürüm 15, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
+    soyle(f'Başladı, sürüm 23, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
     if WIN and not os.path.exists(os.path.join(BURASI, 'kurulum.json')):
         r = subprocess.run([sys.executable, os.path.join(BURASI, 'steam_nobetci.pyw'), '--kur'], capture_output=True, text=True, errors='replace', stdin=subprocess.DEVNULL, **GIZLI); soyle('Kalıcı kurulum yapıldı' if not r.returncode else 'Kalıcı kurulum olmadı: ' + r.stderr[-300:])
     try: kod = main()

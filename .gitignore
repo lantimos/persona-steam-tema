@@ -3,8 +3,12 @@ bag.json
 hava.json
 kurulum.json
 secili.txt
+secili_jojo.txt
 ses.txt
+ses_ayari.json
+varyasyon.txt
 birak.txt
+.surum.txt
 
 # Steam arayüz dökümleri, loglar ve ekran görüntüleri
 iskelet.json
@@ -12,6 +16,7 @@ iskelet_oyun.json
 kayit.txt
 nobetci_kayit.txt
 nobetci_ilk.txt
+foto.png
 ekran_*.png
 *.log
 

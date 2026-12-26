@@ -1,0 +1,55 @@
+{
+ "sira": 1,
+ "etiket": "Joseph",
+ "konum": "center",
+ "oyunKonum": "center 14%",
+ "renk": {
+  "vurgu": "#c6ff00",
+  "oyna": "#c6ff00",
+  "zemin": "#0c0904",
+  "panel": "#332b0d",
+  "yazi": "#ffffff",
+  "soluk": "#d9d4a6"
+ },
+ "efekt": "cizgi",
+ "kostumFilm": {
+  "hiz": 1.15,
+  "an": 0.28,
+  "solma": 1
+ },
+ "oynaFilm": {
+  "hiz": 1.2
+ },
+ "hud": "hava",
+ "solKara": 0.62,
+ "solParlak": 1.08,
+ "bagAd": "Hamon",
+ "bagSoz": "Your next line is...",
+ "bagGuc": 0.55,
+ "kahraman": "Joseph Joestar",
+ "maxKart": "TO BE CONTINUED...",
+ "maxSoz": "AWAKEN, MY MASTERS! ({})",
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "2": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "3": {
+   "hiz": 1.2,
+   "cikis": "sol",
+   "serit": 0
+  }
+ },
+ "oyunUst": 36,
+ "oyunKara": 0.05,
+ "oyunGolge": [
+  0.3,
+  0.34,
+  0.5,
+  0.1
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "sira": 2,
+ "etiket": "Giorno",
+ "konum": "center",
+ "oyunKonum": "center",
+ "renk": {
+  "vurgu": "#ffd000",
+  "oyna": "#ff1744",
+  "zemin": "#0e050a",
+  "panel": "#3a0f1f",
+  "yazi": "#ffffff",
+  "soluk": "#e0bfd0"
+ },
+ "efekt": "kiymik",
+ "kostumFilm": {
+  "hiz": 1.0,
+  "an": 0.3,
+  "solma": 1
+ },
+ "oynaFilm": {
+  "hiz": 1.15
+ },
+ "hud": "onay",
+ "solKara": 0.62,
+ "solParlak": 1.15,
+ "bagAd": "Stand",
+ "bagSoz": "I, Giorno Giovanna, have a dream.",
+ "bagGuc": 0.72,
+ "kahraman": "Giorno Giovanna",
+ "maxKart": "This is... Requiem.",
+ "maxSoz": "Wha- Wha- Wha- ({})",
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.1,
+   "serit": 0
+  },
+  "2": {
+   "hiz": 1.15,
+   "cikis": "sol",
+   "serit": 0
+  },
+  "3": {
+   "hiz": 1.2,
+   "cikis": "buyu",
+   "serit": 0
+  }
+ }
+}

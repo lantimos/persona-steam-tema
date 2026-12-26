@@ -184,5 +184,433 @@
     "Beep boop."
    ]
   ]
+ },
+ "sesli": {
+  "mavi": {
+   "0": [
+    {
+     "kim": "Makoto Yuki",
+     "en": "Good. My music player works here too.",
+     "ses": "0_1"
+    },
+    {
+     "kim": "Makoto Yuki",
+     "en": "Our friends are waiting for us to return.",
+     "ses": "0_2"
+    }
+   ],
+   "1": [
+    {
+     "kim": "Junpei Iori",
+     "en": "I'm spinning more than usual!",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Junpei Iori",
+     "en": "I can't afford to lose! This isn't funny anymore!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Fuuka Yamagishi",
+     "en": "Incredible! We won! A magnificent victory!",
+     "ses": "2_1"
+    },
+    {
+     "kim": "Fuuka Yamagishi",
+     "en": "A tricky attack is coming! Stay calm!",
+     "ses": "2_2"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Mitsuru Kirijo",
+     "en": "I will execute them! Lend me your strength!",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Mitsuru Kirijo",
+     "en": "Brilliant! Perfect team play!",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Akihiko Sanada",
+     "en": "I haven't lost!",
+     "ses": "4_1"
+    },
+    {
+     "kim": "Akihiko Sanada",
+     "en": "Just stay down and sleep.",
+     "ses": "4_2"
+    }
+   ],
+   "5": [
+    {
+     "kim": "Shinjiro Aragaki",
+     "en": "I'm making Koro-cha... Koromaru's dinner later.",
+     "ses": "5_1"
+    },
+    {
+     "kim": "Shinjiro Aragaki",
+     "en": "Got a problem with that?",
+     "ses": "5_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Junpei Iori",
+     "en": "Too naive! Where are you aiming?! Easy win!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Yukari Takeba",
+     "en": "We can rest here? Yay! Lucky!",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Aigis",
+     "en": "An overwhelming victory. Well done, everyone.",
+     "ses": "7_1"
+    },
+    {
+     "kim": "Aigis",
+     "en": "I judge rest to be part of the mission as well. Good work.",
+     "ses": "7_2"
+    }
+   ],
+   "8": [
+    {
+     "kim": "Ken Amada",
+     "en": "Is that all? I can't afford to lose!",
+     "ses": "8_1"
+    },
+    {
+     "kim": "Ken Amada",
+     "en": "Not bad. You're pretty good.",
+     "ses": "8_2"
+    }
+   ],
+   "11": [
+    {
+     "kim": "Koromaru",
+     "en": "Woof, woof!",
+     "ses": "11_1"
+    },
+    {
+     "kim": "Koromaru",
+     "en": "Woof! Arf! Awoooo!",
+     "ses": "11_2"
+    }
+   ],
+   "20": [
+    {
+     "kim": "Elizabeth",
+     "en": "Yes, I am spinning. Round and round and round!",
+     "ses": "20_1"
+    },
+    {
+     "kim": "Elizabeth",
+     "en": "Most splendid. It seems I shall not be bored.",
+     "ses": "20_2"
+    }
+   ],
+   "21": [
+    {
+     "kim": "Fuuka Yamagishi",
+     "en": "Amazing! The finish happened in the blink of an eye!",
+     "ses": "21_1"
+    },
+    {
+     "kim": "Makoto Yuki",
+     "en": "I'm on class duty today... I'll do my best.",
+     "ses": "21_2"
+    }
+   ]
+  },
+  "sari": {
+   "0": [
+    {
+     "kim": "Yu Narukami",
+     "en": "Um, can I get your autograph later? Nanako's a fan.",
+     "ses": "0_1"
+    },
+    {
+     "kim": "Yu Narukami",
+     "en": "It's alright. You can definitely win. Believe in yourself.",
+     "ses": "0_2"
+    }
+   ],
+   "1": [
+    {
+     "kim": "Yosuke Hanamura",
+     "en": "Somebody! Somebody stop me!!",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Yosuke Hanamura",
+     "en": "Got it? That's what a handsome guy looks like!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Yukiko Amagi",
+     "en": "How about a dance, esteemed guest?",
+     "ses": "2_1"
+    },
+    {
+     "kim": "Yukiko Amagi",
+     "en": "I'm not demure, you know.",
+     "ses": "2_2"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Margaret",
+     "en": "The heart is something filled by bonds.",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Margaret",
+     "en": "Not bad, looks like this will be fun.",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Kanji Tatsumi",
+     "en": "Hell yeah! The man Kanji Tatsumi is gonna tear it up!",
+     "ses": "4_1"
+    },
+    {
+     "kim": "Kanji Tatsumi",
+     "en": "I don't know how to hold back, got it?!",
+     "ses": "4_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Rise Kujikawa",
+     "en": "Pervert! Go through my agency! No touching!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Rise Kujikawa",
+     "en": "Just you watch! Don't touch me!",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Chie Satonaka",
+     "en": "Hey, that's so mean! Now I'm mad!",
+     "ses": "7_1"
+    },
+    {
+     "kim": "Chie Satonaka",
+     "en": "Hmph, got a little careless!",
+     "ses": "7_2"
+    }
+   ],
+   "8": [
+    {
+     "kim": "Nanako Dojima",
+     "en": "I won't hand cute Nanako over to anyone! The Sister-Complex Kingpin of Steel, Yu Narukami!",
+     "ses": "8_1"
+    },
+    {
+     "kim": "Nanako Dojima",
+     "en": "Nanako knows! You say 'Hwachaa!' right?",
+     "ses": "8_2"
+    }
+   ],
+   "10": [
+    {
+     "kim": "Naoto Shirogane",
+     "en": "Just as calculated. Good work.",
+     "ses": "10_1"
+    },
+    {
+     "kim": "Naoto Shirogane",
+     "en": "The outcome was clear before we even fought.",
+     "ses": "10_2"
+    }
+   ],
+   "17": [
+    {
+     "kim": "Teddie",
+     "en": "I'm spinning even more than usual!",
+     "ses": "17_1"
+    },
+    {
+     "kim": "Teddie",
+     "en": "Teddie won't lose! Ow ow, how cruel! I'll show you Teddie's pride!",
+     "ses": "17_2"
+    }
+   ],
+   "20": [
+    {
+     "kim": "Kanji Tatsumi",
+     "en": "You just watch from there! I'll send 'em flying!",
+     "ses": "20_1"
+    },
+    {
+     "kim": "Kanji Tatsumi",
+     "en": "Look who you're messing with! Don't underestimate me!",
+     "ses": "20_2"
+    }
+   ],
+   "21": [
+    {
+     "kim": "Yu Narukami",
+     "en": "Featherman? Don't tell me this is a tokusatsu film set...",
+     "ses": "21_1"
+    },
+    {
+     "kim": "Yu Narukami",
+     "en": "Don't hold back. Let's go all out.",
+     "ses": "21_2"
+    }
+   ]
+  },
+  "kirmizi": {
+   "0": [
+    {
+     "kim": "Igor",
+     "en": "Welcome to my Velvet Room.",
+     "ses": "0_1"
+    },
+    {
+     "kim": "Igor",
+     "en": "This place exists between dream and reality, mind and matter.",
+     "ses": "0_2"
+    }
+   ],
+   "1": [
+    {
+     "kim": "Morgana",
+     "en": "Whoa, playing dead is tiring too!",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Morgana",
+     "en": "Not enough sushi!!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Makoto Niijima",
+     "en": "My fists are itching. I'll do this by force!",
+     "ses": "2_1"
+    },
+    {
+     "kim": "Makoto Niijima",
+     "en": "Shoot, shoot, shoot, shoot! Keep firing non-stop!",
+     "ses": "2_2"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Haru Okumura",
+     "en": "Aren't they afraid of this axe?",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Haru Okumura",
+     "en": "An axe must really hurt, you know!",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Yusuke Kitagawa",
+     "en": "We took the initiative! Caught the fools off guard!",
+     "ses": "4_1"
+    },
+    {
+     "kim": "Yusuke Kitagawa",
+     "en": "My trigger finger is light. Don't dodge.",
+     "ses": "4_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Ann Takamaki",
+     "en": "I don't care who, I just want to smack someone!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Ann Takamaki",
+     "en": "I wanna eat something sweet...",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Ryuji Sakamoto",
+     "en": "It's a fight! Bring it on!",
+     "ses": "7_1"
+    },
+    {
+     "kim": "Ryuji Sakamoto",
+     "en": "Crap, this is seriously bad!",
+     "ses": "7_2"
+    }
+   ],
+   "8": [
+    {
+     "kim": "Goro Akechi",
+     "en": "Make a fool of me and I'll kill you!",
+     "ses": "8_1"
+    },
+    {
+     "kim": "Goro Akechi",
+     "en": "I won't hold back. I'll show you the difference in our strength.",
+     "ses": "8_2"
+    }
+   ],
+   "9": [
+    {
+     "kim": "Futaba Sakura",
+     "en": "How's my navigation?! Pretty useful, right?",
+     "ses": "9_1"
+    },
+    {
+     "kim": "Futaba Sakura",
+     "en": "Hehe, this seat is so fluffy and comfy!",
+     "ses": "9_2"
+    }
+   ],
+   "11": [
+    {
+     "kim": "Caroline & Justine",
+     "en": "Don't slip up, Justine! / Same to you, Caroline!",
+     "ses": "11_1"
+    },
+    {
+     "kim": "Justine",
+     "en": "Are you joking with us?",
+     "ses": "11_2"
+    }
+   ],
+   "21": [
+    {
+     "kim": "Joker",
+     "en": "Looks like you need some punishment. How about this?",
+     "ses": "21_1"
+    },
+    {
+     "kim": "Joker",
+     "en": "I'll go with this move! Persona change! That's the one!",
+     "ses": "21_2"
+    }
+   ]
+  }
  }
 }

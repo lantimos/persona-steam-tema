@@ -1,17 +1,17 @@
-# Persona Steam Tema (P3R / P4G / P5R)
+# Persona + JoJo Steam Tema
 
-Windows Steam istemcisi için **Persona 3 Reload (`mavi`)**, **Persona 4 Golden (`sari`)** ve **Persona 5 Royal (`kirmizi`)** kostümlü, canlı arayüz teması.
+Windows Steam istemcisi için **Persona (`P3R` / `P4G` / `P5R`)** ve **JoJo's Bizarre Adventure (`Part 2` / `Part 5` / `Part 7`)** kostümlü, sesli ve hareketli arayüz teması.
 
 **Steam'in hiçbir dosyasına dokunmaz.** Ek Python paketi istemez; yalnızca Python standart kütüphanesiyle çalışır.
 
 ## Özellikler
-- **Üç kostüm:** Mavi (Persona 3 Reload), Sarı (Persona 4 Golden), Kırmızı (Persona 5 Royal) — Steam içinden tek düğmeyle değişir.
-- **Canlı sayfa tespiti:** Steam güncellemesinde değişen rastgele CSS sınıf adlarına bağlı kalmadan kütüphane, oyun listesi ve üst menüyü canlı tanır.
-- **Tarot & Social Link sahnesi:** Her kostümün kendi tarot kartları, karakter portreleri ve oyundan birebir replikleri.
-- **Geçiş animasyonları & ses efektleri:** Oyunlar arası geçiş efektleri, tıklama/hover sesleri, arka plan paralaksı.
+- **6 kostüm, 2 varyasyon:** Steam içinden tek tıkla **Persona** (`Makoto` / `Yu` / `Joker`) ve **JoJo** (`Joseph` / `Giorno` / `Johnny`) arasında geçiş yapabilirsin.
+- **Gerçek Rank Up sahneleri:** Her oyun oynama sürene göre 1'den 10'a (`Rank Max`) yükselir; Persona'da P3R/P4G/P5R'nin kendi Rank Up animasyonları oyununun adı ve kartıyla oynar, JoJo'da animeden eyecatch sahneleri ve karakter replikleri girer.
+- **Tarot falı ("Ne oynasam?"):** Kartlar P3R ses efektleriyle karılır, kütüphanenden bir oyun seçer; karttaki karakter Japonca konuşur, İngilizce repliği ekranda çıkar.
+- **6 kanallı ses ayar paneli:** Sağ alttaki `Ses ayarı` düğmesiyle Hepsi, Tıklama, Geçişler, Oyna tuşu, Karakterler ve Fal/Rank Up seviyelerini ayrı ayrı ayarlayabilir veya tamamen kapatabilirsin.
+- **Canlı sayfa tespiti & akıcı geçişler:** Steam güncellemesinde değişen rastgele CSS sınıf adlarına bağlı kalmadan arayüzü tanır; kostüm/varyasyon geçişleri önceden hazır tutulduğu için takılmadan değişir.
 - **Yerel güvenlik bekçisi:** Steam'in yerel geliştirici kapısı (`127.0.0.1`) rastgele bir portta açılır; dışarıdan ya da başka bir uygulamadan bağlantı görülürse Steam'i otomatik kapatır.
-- **Tek tıkla geri alma:** İstediğin zaman tek tıkla her şeyi sıfır izle eski haline döndürebilirsin.
-- **Otomatik güncelleme kontrolü:** `BASLAT.bat` içinden GitHub'daki yeni değişiklikleri kontrol edip kişisel ayarlarını (`bag.json`, `secili.txt`, `ses.txt`) bozmadan güncelleyebilirsin.
+- **Tek tıkla geri alma & güncelleme kontrolü:** `BASLAT.bat` içinden tek tıkla her şeyi sıfır izle kaldırabilir veya kişisel kayıtlarını bozmadan GitHub'dan güncelleyebilirsin.
 
 ## Gereksinimler
 - Windows 10 / 11
@@ -20,15 +20,16 @@ Windows Steam istemcisi için **Persona 3 Reload (`mavi`)**, **Persona 4 Golden 
 
 ## Kullanım
 1. Depoyu indir (`Code → Download ZIP` ya da `git clone https://github.com/lantimos/persona-steam-tema.git`).
-2. **`BASLAT.bat`** dosyasına çift tıkla:
+2. ZIP indirdiysen klasöre ayıkla ve **`BASLAT.bat`** dosyasına çift tıkla:
    - **`[1] Temayı Başlat (Geçici)`**: Siyah pencere açıkken tema aktif olur; kapatınca Steam eski haline döner.
    - **`[2] Kalıcı Kur`**: Windows başlangıcına sessiz nöbetçi + masaüstüne `Steam Temali` ve `Steam Temasiz` kısayollarını ekler.
    - **`[3] Steam'i Temasız Aç`**: CS2 gibi anti-cheat korumalı oyunlara girmeden önce Steam'i tamamen saf açar.
    - **`[4] Her Şeyi Geri Al`**: Başlangıç kaydını, kısayolları ve nöbetçiyi kaldırır (`KALICIYI_GERI_AL.bat` da aynı işi yapar).
-   - **`[5] Güncelleme Kontrol Et`**: GitHub'daki son değişiklikleri kontrol eder ve istersen otomatik çeker.
+   - **`[5] Güncelleme Kontrol Et`**: GitHub'daki son değişiklikleri kontrol eder ve istersen kişisel kayıtlarını koruyarak çeker.
+   - **`[6] Tanı / Debug Raporu`**: Sorun yaşarsan Python, Steam ve son kayıt bilgilerini özetler.
 
 ## Kendi Kostümünü Ekleme
-`temalar/` içinde yeni bir klasör açıp içine `ana.jpg` (1920×1080+) koyman yeterli; renk paleti resimden otomatik çıkarılır. İsteğe bağlı olarak `oyun.jpg`, `sol.jpg`, `oyna.png` ve `ayar.json` ekleyebilirsin.
+`temalar/` içinde yeni bir klasör açıp içine `ana.jpg` (1920×1080+) koyman yeterli; renk paleti resimden otomatik çıkarılır. İsteğe bağlı olarak `oyun.jpg`, `sol.jpg`, `oyna.webp`, hareketli `.webm` klipleri, sesler ve `ayar.json` ekleyebilirsin.
 
 ## Uyarılar
 - Anti-cheat korumalı rekabetçi oyunlara (ör. CS2) girmeden önce Steam'i kapatıp **`Steam Temasiz`** kısayolundan veya `BASLAT.bat → [3]` ile normal açman önerilir.

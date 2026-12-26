@@ -88,7 +88,7 @@ for /f "tokens=2,*" %%A in ('reg query "HKCU\Software\Valve\Steam" /v SteamExe 2
 :menu
 cls
 echo ============================================================
-echo        PERSONA STEAM TEMA (P3R / P4G / P5R)
+echo        PERSONA + JOJO STEAM TEMA (P3R / P4G / P5R + JoJo)
 echo ============================================================
 echo  Python : !PY_VER! (!PY_CMD!)
 if defined STEAM_EXE (
@@ -246,7 +246,7 @@ echo.
 set "INDIR="
 set /p "INDIR=Son surumu indirip dosyalari guncelleyeyim mi? (Kisisel kayitlarin korunur) (E/H): "
 if /i "%INDIR%"=="E" (
-    powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $zip=Join-Path $env:TEMP 'pst_upd.zip'; $ext=Join-Path $env:TEMP 'pst_ext'; if(Test-Path $ext){Remove-Item $ext -Recurse -Force}; Invoke-WebRequest -Uri 'https://github.com/%REPO_OWNER%/%REPO_NAME%/archive/refs/heads/main.zip' -OutFile $zip -Headers @{'User-Agent'='persona-steam-tema'}; Expand-Archive -Path $zip -DestinationPath $ext -Force; $src=(Get-ChildItem $ext -Directory | Select-Object -First 1).FullName; $koru=@('bag.json','hava.json','kurulum.json','secili.txt','ses.txt','kayit.txt','nobetci_kayit.txt'); Get-ChildItem $src | Where-Object { $koru -notcontains $_.Name } | Copy-Item -Destination '.' -Recurse -Force; $r=Invoke-RestMethod -Uri 'https://api.github.com/repos/%REPO_OWNER%/%REPO_NAME%/commits/main' -Headers @{'User-Agent'='persona-steam-tema'}; Set-Content -Path '.surum.txt' -Value $r.sha.Substring(0,7); Remove-Item $zip,$ext -Recurse -Force; Write-Host '[OK] Guncelleme tamamlandi!'"
+    powershell -NoProfile -Command "$ErrorActionPreference='Stop'; $zip=Join-Path $env:TEMP 'pst_upd.zip'; $ext=Join-Path $env:TEMP 'pst_ext'; if(Test-Path $ext){Remove-Item $ext -Recurse -Force}; Invoke-WebRequest -Uri 'https://github.com/%REPO_OWNER%/%REPO_NAME%/archive/refs/heads/main.zip' -OutFile $zip -Headers @{'User-Agent'='persona-steam-tema'}; Expand-Archive -Path $zip -DestinationPath $ext -Force; $src=(Get-ChildItem $ext -Directory | Select-Object -First 1).FullName; $koru=@('bag.json','hava.json','kurulum.json','secili.txt','secili_jojo.txt','ses.txt','ses_ayari.json','varyasyon.txt','birak.txt','kayit.txt','nobetci_kayit.txt','nobetci_ilk.txt'); Get-ChildItem $src | Where-Object { $koru -notcontains $_.Name } | Copy-Item -Destination '.' -Recurse -Force; $r=Invoke-RestMethod -Uri 'https://api.github.com/repos/%REPO_OWNER%/%REPO_NAME%/commits/main' -Headers @{'User-Agent'='persona-steam-tema'}; Set-Content -Path '.surum.txt' -Value $r.sha.Substring(0,7); Remove-Item $zip,$ext -Recurse -Force; Write-Host '[OK] Guncelleme tamamlandi!'"
 )
 echo.
 pause

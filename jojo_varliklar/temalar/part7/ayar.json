@@ -1,0 +1,54 @@
+{
+ "sira": 3,
+ "etiket": "Johnny",
+ "konum": "center",
+ "oyunKonum": "center 72%",
+ "renk": {
+  "vurgu": "#29e3ff",
+  "oyna": "#ff4da6",
+  "zemin": "#060b22",
+  "panel": "#122352",
+  "yazi": "#ffffff",
+  "soluk": "#b5d6f5"
+ },
+ "efekt": "baloncuk",
+ "kostumFilm": {
+  "hiz": 1.1,
+  "an": 0.28
+ },
+ "oynaFilm": {
+  "hiz": 1.2
+ },
+ "hud": "ay",
+ "solKara": 0.64,
+ "solParlak": 1.06,
+ "bagAd": "Golden Spin",
+ "bagSoz": "Lesson 5, Johnny...",
+ "bagGuc": 0.55,
+ "kahraman": "Johnny Joestar",
+ "maxKart": "CHUMIMI~N! Dojyaaa~n!",
+ "maxSoz": "My heart and actions are utterly unclouded! ({})",
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "2": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "3": {
+   "hiz": 1.2,
+   "cikis": "buyu",
+   "serit": 0
+  }
+ },
+ "oyunUst": 36,
+ "oyunKara": 0.05,
+ "oyunGolge": [
+  0.45,
+  0.5,
+  0.6,
+  0.1
+ ]
+}

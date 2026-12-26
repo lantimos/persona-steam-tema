@@ -1,0 +1,578 @@
+{
+ "part2": {
+  "1": [
+   [
+    "Joseph Joestar",
+    "I know what you'll say next."
+   ],
+   [
+    "Joseph Joestar",
+    "Hoh hoh hoh hooooooooohhh!! NIIIIIIICE!"
+   ]
+  ],
+  "2": [
+   [
+    "Caesar Zeppeli",
+    "STOP PROVOKING ME, JOESTAR!"
+   ],
+   [
+    "Caesar Zeppeli",
+    "He is insane!"
+   ]
+  ],
+  "3": [
+   [
+    "Lisa Lisa",
+    "Jojo, let's go."
+   ]
+  ],
+  "4": [
+   [
+    "Rudol von Stroheim",
+    "YOU UTTER FOOL! GERMAN SCIENCE IS THE GREATEST IN THE WORLD!!!"
+   ]
+  ],
+  "5": [
+   [
+    "Robert E. O. Speedwagon",
+    "Destroy him."
+   ]
+  ],
+  "6": [
+   [
+    "Kars",
+    "Alpha. Omega. I am now both."
+   ]
+  ],
+  "7": [
+   [
+    "Wamuu",
+    "Now, the time has come! Awaken, my masters!"
+   ]
+  ],
+  "8": [
+   [
+    "Esidisi",
+    "Well, that was fun."
+   ]
+  ],
+  "9": [
+   [
+    "Santana",
+    "WHY DO YOU RESIST!"
+   ]
+  ]
+ },
+ "part5": {
+  "1": [
+   [
+    "Giorno Giovanna",
+    "Come what may, I refuse to give up my dream!"
+   ],
+   [
+    "Giorno Giovanna",
+    "All this struggling, it's useless."
+   ]
+  ],
+  "2": [
+   [
+    "Gold Experience Requiem",
+    "Your end has no ending! That's the power of Gold Experience Requiem!"
+   ]
+  ],
+  "4": [
+   [
+    "Guido Mista",
+    "That's great. Could you please heal me? I'm dying."
+   ]
+  ],
+  "5": [
+   [
+    "Narancia Ghirga",
+    "No way I can pay for something this fancy!"
+   ]
+  ],
+  "6": [
+   [
+    "Leone Abbacchio",
+    "Down the hatch."
+   ]
+  ],
+  "7": [
+   [
+    "Pannacotta Fugo",
+    "Could you maybe not ruin our appetites?"
+   ]
+  ],
+  "8": [
+   [
+    "Trish Una",
+    "Eat it, bitch meat!"
+   ]
+  ],
+  "9": [
+   [
+    "Diavolo",
+    "The only way to deal with fear is to crush it into dust."
+   ]
+  ],
+  "10": [
+   [
+    "King Crimson",
+    "Venezia will be your grave."
+   ]
+  ],
+  "11": [
+   [
+    "Vinegar Doppio",
+    "Roger that. Following your orders is my reason for living as well."
+   ]
+  ],
+  "12": [
+   [
+    "Risotto Nero",
+    "I win! I'll send your head flying!"
+   ]
+  ],
+  "13": [
+   [
+    "Prosciutto",
+    "Huh?"
+   ]
+  ],
+  "14": [
+   [
+    "Pesci",
+    "I understand your resolve, not through your words but through your spirit!"
+   ]
+  ],
+  "15": [
+   [
+    "Ghiaccio",
+    "WHAT THE HELL?!?!?!?!?!?!"
+   ]
+  ]
+ },
+ "part7": {
+  "1": [
+   [
+    "Johnny Joestar",
+    "SHUT UP!"
+   ],
+   [
+    "Johnny Joestar",
+    "What was that? My legs... Just then, I was-- I was standing."
+   ]
+  ],
+  "3": [
+   [
+    "Gyro Zeppeli",
+    "Nyo-ho ho ho~."
+   ]
+  ],
+  "4": [
+   [
+    "Funny Valentine",
+    "My heart and actions are utterly unclouded! They are all those of justice."
+   ]
+  ],
+  "6": [
+   [
+    "Diego Brando",
+    "I will stand above that flock of pigeons and I will control them!"
+   ]
+  ],
+  "7": [
+   [
+    "Hot Pants",
+    "That corpse is the only thing that can absolve my sin..."
+   ]
+  ],
+  "8": [
+   [
+    "Lucy Steel",
+    "Real dreams should be that big!"
+   ]
+  ],
+  "9": [
+   [
+    "Mountain Tim",
+    "I was never expecting to die on a bed. I'm a cowboy."
+   ]
+  ],
+  "10": [
+   [
+    "Steven Steel",
+    "There is no such thing as failure in this race! There are only adventurers!"
+   ]
+  ],
+  "11": [
+   [
+    "Wekapipo",
+    "One step! It seems that I am one step ahead of you."
+   ]
+  ]
+ },
+ "sesli": {
+  "part2": {
+   "1": [
+    {
+     "kim": "Joseph Joestar",
+     "en": "Nice, nice! Very nice, Caesar-chan!",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Joseph Joestar",
+     "en": "Run away, Smokey!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Caesar Zeppeli",
+     "en": "You're just film! Photographic film!",
+     "ses": "2_1"
+    },
+    {
+     "kim": "Caesar Zeppeli",
+     "en": "Mamma mia... All right, I'm coming.",
+     "ses": "2_2"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Lisa Lisa",
+     "en": "I'm in a bad mood right now.",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Lisa Lisa",
+     "en": "Why do I always seem to attract such strange people?",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Rudol von Stroheim",
+     "en": "This is no time to be drinking!",
+     "ses": "4_1"
+    }
+   ],
+   "5": [
+    {
+     "kim": "Robert E. O. Speedwagon",
+     "en": "Speedwagon withdraws coolly.",
+     "ses": "5_1"
+    },
+    {
+     "kim": "Robert E. O. Speedwagon",
+     "en": "I'm the meddlesome Speedwagon!",
+     "ses": "5_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Kars",
+     "en": "There can only be one who stands at the top!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Kars",
+     "en": "As long as I win, that's all that matters!",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Wamuu",
+     "en": "I expect a splendid, nice fight from you.",
+     "ses": "7_1"
+    },
+    {
+     "kim": "Wamuu",
+     "en": "Battle Technique: Divine Sandstorm!",
+     "ses": "7_2"
+    }
+   ],
+   "8": [
+    {
+     "kim": "Esidisi",
+     "en": "That's too cruel!",
+     "ses": "8_1"
+    },
+    {
+     "kim": "Esidisi",
+     "en": "Phew, that felt refreshing!",
+     "ses": "8_2"
+    }
+   ]
+  },
+  "part5": {
+   "1": [
+    {
+     "kim": "Giorno Giovanna",
+     "en": "It's useless. Please don't make me repeat myself.",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Giorno Giovanna",
+     "en": "The power of Gold Experience!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Gold Experience Requiem",
+     "en": "You will never reach the truth.",
+     "ses": "2_1"
+    },
+    {
+     "kim": "Gold Experience Requiem",
+     "en": "This is... Requiem.",
+     "ses": "2_2"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Bruno Bucciarati",
+     "en": "Arrivederci.",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Bruno Bucciarati",
+     "en": "This taste... is the taste of a liar!",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Guido Mista",
+     "en": "The number four is bad luck!",
+     "ses": "4_1"
+    },
+    {
+     "kim": "Guido Mista",
+     "en": "Number 3! Don't make Number 5 cry!",
+     "ses": "4_2"
+    }
+   ],
+   "5": [
+    {
+     "kim": "Narancia Ghirga",
+     "en": "Volare via!",
+     "ses": "5_1"
+    },
+    {
+     "kim": "Narancia Ghirga",
+     "en": "Heaven, hell, super hell!",
+     "ses": "5_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Leone Abbacchio",
+     "en": "Don't you dare talk back to me!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Leone Abbacchio",
+     "en": "Moody Blues!",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Pannacotta Fugo",
+     "en": "I want to feed this guy some spaghetti, you don't mind, right?",
+     "ses": "7_1"
+    },
+    {
+     "kim": "Pannacotta Fugo",
+     "en": "You rotten-brained idiot!",
+     "ses": "7_2"
+    }
+   ],
+   "8": [
+    {
+     "kim": "Trish Una",
+     "en": "I won't get scared and run away!",
+     "ses": "8_1"
+    }
+   ],
+   "9": [
+    {
+     "kim": "Diavolo",
+     "en": "Only the results! In this world, only the results remain!",
+     "ses": "9_1"
+    },
+    {
+     "kim": "Diavolo",
+     "en": "I, Diavolo, am the emperor!",
+     "ses": "9_2"
+    }
+   ],
+   "10": [
+    {
+     "kim": "King Crimson",
+     "en": "This is the ability of my King Crimson!",
+     "ses": "10_1"
+    },
+    {
+     "kim": "King Crimson",
+     "en": "I erased time and leapt past it.",
+     "ses": "10_2"
+    }
+   ],
+   "11": [
+    {
+     "kim": "Vinegar Doppio",
+     "en": "Turururururun!",
+     "ses": "11_1"
+    }
+   ],
+   "12": [
+    {
+     "kim": "Risotto Nero",
+     "en": "Magnetism pulls iron.",
+     "ses": "12_1"
+    },
+    {
+     "kim": "Risotto Nero",
+     "en": "I won't come near you.",
+     "ses": "12_2"
+    }
+   ],
+   "13": [
+    {
+     "kim": "Prosciutto",
+     "en": "Hey Pesci, do it!",
+     "ses": "13_1"
+    },
+    {
+     "kim": "Prosciutto",
+     "en": "At that moment, the deed has already been done!",
+     "ses": "13_2"
+    }
+   ],
+   "14": [
+    {
+     "kim": "Pesci",
+     "en": "This hook will never come off!",
+     "ses": "14_1"
+    },
+    {
+     "kim": "Pesci",
+     "en": "Got a bite! It took the bait!",
+     "ses": "14_2"
+    }
+   ],
+   "15": [
+    {
+     "kim": "Ghiaccio",
+     "en": "Are you mocking me?! Use the Italian word, dammit!",
+     "ses": "15_1"
+    },
+    {
+     "kim": "Ghiaccio",
+     "en": "Are you mocking me?!",
+     "ses": "15_2"
+    }
+   ]
+  },
+  "part7": {
+   "1": [
+    {
+     "kim": "Johnny Joestar",
+     "en": "The Spin doesn't die even when it becomes a hole!",
+     "ses": "1_1"
+    },
+    {
+     "kim": "Johnny Joestar",
+     "en": "The complete Golden Spin energy!",
+     "ses": "1_2"
+    }
+   ],
+   "2": [
+    {
+     "kim": "Tusk Act 4",
+     "en": "Chumimi~n!",
+     "ses": "2_1"
+    }
+   ],
+   "3": [
+    {
+     "kim": "Gyro Zeppeli",
+     "en": "Satisfaction takes precedence over everything!",
+     "ses": "3_1"
+    },
+    {
+     "kim": "Gyro Zeppeli",
+     "en": "Rella rella rella rella...",
+     "ses": "3_2"
+    }
+   ],
+   "4": [
+    {
+     "kim": "Funny Valentine",
+     "en": "Dojyaaan~!",
+     "ses": "4_1"
+    },
+    {
+     "kim": "Funny Valentine",
+     "en": "I have taken the first napkin!",
+     "ses": "4_2"
+    }
+   ],
+   "5": [
+    {
+     "kim": "Dirty Deeds Done Dirt Cheap",
+     "en": "Allowing neighboring worlds to exist simultaneously in the same location.",
+     "ses": "5_1"
+    },
+    {
+     "kim": "Dirty Deeds Done Dirt Cheap",
+     "en": "Dirty Deeds Done Dirt Cheap.",
+     "ses": "5_2"
+    }
+   ],
+   "6": [
+    {
+     "kim": "Diego Brando",
+     "en": "Scary Monsters!",
+     "ses": "6_1"
+    },
+    {
+     "kim": "Diego Brando",
+     "en": "I'm the one who won!",
+     "ses": "6_2"
+    }
+   ],
+   "7": [
+    {
+     "kim": "Hot Pants",
+     "en": "It's over. There's no need to die miserably.",
+     "ses": "7_1"
+    }
+   ],
+   "9": [
+    {
+     "kim": "Mountain Tim",
+     "en": "Hey, you! Are you messing with me?!",
+     "ses": "9_1"
+    }
+   ],
+   "12": [
+    {
+     "kim": "Johnny Joestar",
+     "en": "I'm still at a minus! I just want to get back to zero!",
+     "ses": "12_1"
+    }
+   ]
+  }
+ },
+ "bagYazi": {
+  "part2": "Next you'll say, \"Hey, baby!\"",
+  "part5": "I, Giorno Giovanna, have a dream.",
+  "part7": "Thank you, Gyro. I can't find any other words."
+ }
+}
