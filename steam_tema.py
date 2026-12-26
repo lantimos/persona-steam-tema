@@ -368,6 +368,7 @@ class Pencere(threading.Thread):
                     with open(os.path.join(BURASI, 'ses_ayari.json'), 'w', encoding='utf8') as f: json.dump(e['sesler'], f)
                 if e.get('olcum'): soyle('ölçüm', json.dumps(e['olcum'], ensure_ascii=False), sessiz=True)
                 if e.get('bag'): bag_yaz({**bag_oku(), **e['bag']})
+                if e.get('onayIstek'): o.onay_iste(str(e['onayIstek']), s)
                 if e.get('varyasyon') and e['varyasyon'] != o.var:
                     o.varyasyon_degis(e['varyasyon'], s); return True
                 if e.get('ad') and e['ad'] != o.secili: giyen = e['ad']; sakin = time.time() + 1.2; o.sec(e['ad'], s)
@@ -395,6 +396,12 @@ class Pencere(threading.Thread):
 
 def json_al(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ters-kose-steam-temasi'}), timeout=15) as r: return json.loads(r.read())
+def onay_al(appid):
+    """Oyunun Steam'deki olumlu inceleme yüzdesi (resmi histogram JSON, anahtar istemez)."""
+    v = json_al(f'https://store.steampowered.com/appreviewhistogram/{appid}?l=english'); r = v.get('results') or {}
+    l = r.get('rollups') or r.get('recent') or r.get('weeks') or []
+    up = sum(int(x.get('recommendations_up') or 0) for x in l); tot = up + sum(int(x.get('recommendations_down') or 0) for x in l)
+    return round(up * 1000 / tot) / 10 if tot else None
 def konum_bul():
     """Kabaca nerede olduğunu internet adresinden bulur. Yaklaşık 10 km'ye yuvarlar, diske ve kayda yazmaz."""
     for url in ('https://ipwho.is/?fields=success,latitude,longitude', 'https://free.freeipapi.com/api/json'):
@@ -423,7 +430,28 @@ class Hava(threading.Thread):
                 if s.o.dur: return
                 time.sleep(1)
 class Ofis:
-    def __init__(s, secili, var='persona'): s.var = var; s.hava = None; s.secili = secili; s.pencereler = {}; s.boyalar = {}; s.stil = 0; s.kosul = threading.Condition(); s.istek = set(); s.surum = 0; s.dur = False; s.yazilan = set()
+    def __init__(s, secili, var='persona'): s.var = var; s.hava = None; s.secili = secili; s.pencereler = {}; s.boyalar = {}; s.stil = 0; s.kosul = threading.Condition(); s.istek = set(); s.surum = 0; s.dur = False; s.yazilan = set(); s.onay = {}; s.onay_bek = set(); s.onay_kilit = threading.Lock()
+    def onay_iste(s, appid, kimden):
+        if not appid.isdigit(): return
+        with s.onay_kilit:
+            if appid in s.onay: val = s.onay[appid]; hazir = True
+            elif appid in s.onay_bek: return
+            else: s.onay_bek.add(appid); hazir = False
+        if hazir:
+            try: kimden.h.yolla_js(f'window.__zx&&__zx.onay({json.dumps(appid)},{json.dumps(val)})')
+            except HATA: pass
+            return
+        def cek():
+            try: val = onay_al(appid); ok = True
+            except (OSError, ValueError, KeyError, TypeError): val = 'hata'; ok = False
+            with s.onay_kilit:
+                s.onay_bek.discard(appid)
+                if ok: s.onay[appid] = val
+            h = kimden.h
+            if not s.dur and kimden.hazir and h:
+                try: h.yolla_js(f'window.__zx&&__zx.onay({json.dumps(appid)},{json.dumps(val)})')
+                except HATA: pass
+        threading.Thread(target=cek, daemon=True).start()
     def boya(s, ad, siniflar):
         k = set(siniflar); a = (varyasyonu(ad, s.var), ad)
         if a not in s.boyalar: s.istek.add(a)
