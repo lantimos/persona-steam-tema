@@ -16,7 +16,7 @@ if not exist "steam_tema.py" (
     echo Buyuk ihtimalle ZIP dosyasini cikarmadan icinden tikladin.
     echo.
     echo Cozum:
-    echo   1. Indirdigin ZIP dosyasina sag tikla -^> "Tumunu Ayikla" (Extract All)
+    echo   1. Indirdigin ZIP dosyasina sag tikla -^> "Tumunu Ayikla" / Extract All
     echo   2. Cikan klasorun icine girip BASLAT.bat'a cift tikla.
     echo.
     pause
@@ -65,7 +65,7 @@ if not defined PY_CMD (
     where winget >nul 2>&1
     if not errorlevel 1 (
         set "PYKUR="
-        set /p "PYKUR=Python 3.12'yi simdi otomatik kurayim mi (winget)? (E/H): "
+        set /p "PYKUR=Python 3.12'yi simdi otomatik kurayim mi - winget? [E/H]: "
         if /i "!PYKUR!"=="E" (
             echo Python 3.12 kuruluyor, lutfen bekle...
             winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements
@@ -76,7 +76,7 @@ if not defined PY_CMD (
         )
     )
     echo Elle kurmak icin: https://www.python.org/downloads/
-    echo (Kurulum ekraninda en alttaki "Add python.exe to PATH" kutusunu isaretle!)
+    echo Kurulum ekraninda en alttaki "Add python.exe to PATH" kutusunu isaretle!
     echo.
     pause
     exit /b 1
