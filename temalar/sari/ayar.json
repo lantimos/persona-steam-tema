@@ -1,0 +1,47 @@
+{
+ "sira": 3,
+ "etiket": "Yu",
+ "konum": "left center",
+ "oyunKonum": "right center",
+ "renk": {
+  "vurgu": "#ffe31a",
+  "oyna": "#ffe31a",
+  "zemin": "#0d0b05",
+  "panel": "#3b3110",
+  "yazi": "#ffffff",
+  "soluk": "#d8cda4"
+ },
+ "efekt": "cizgi",
+ "kostumFilm": {
+  "hiz": 1,
+  "an": 0.25
+ },
+ "oynaFilm": {
+  "hiz": 1.7,
+  "solma": 1
+ },
+ "hud": "hava",
+ "solKara": 0.6,
+ "solParlak": 1.1,
+ "bagAd": "Social Link",
+ "bagSoz": "Thou art I... And I am thou...",
+ "bagGuc": 0.5,
+ "kahraman": "Yu Narukami",
+ "maxKart": "Thou hast established a genuine bond...",
+ "maxSoz": "These genuine bonds... shall be your eyes to see the truth.",
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "2": {
+   "hiz": 1.1,
+   "serit": 0
+  },
+  "3": {
+   "hiz": 1.25,
+   "cikis": "buyu",
+   "serit": 0
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "sira": 1,
+ "etiket": "Makoto",
+ "konum": "60% 40%",
+ "oyunKonum": "right center",
+ "renk": {
+  "vurgu": "#2fd6ff",
+  "oyna": "#2fd6ff",
+  "zemin": "#050b2a",
+  "panel": "#12256e",
+  "yazi": "#ffffff",
+  "soluk": "#a9c8f0"
+ },
+ "efekt": "baloncuk",
+ "kostumFilm": {
+  "hiz": 1.25,
+  "an": 0.3
+ },
+ "oynaFilm": {
+  "hiz": 1.15,
+  "suzgec": "hue-rotate(-32deg) saturate(.85) brightness(1.15)"
+ },
+ "hud": "ay",
+ "solKara": 0.66,
+ "bagAd": "Social Link",
+ "bagSoz": "I am thou... thou art I...",
+ "bagGuc": 0.4,
+ "kahraman": "Makoto Yuki",
+ "arkanaAd": {
+  "21": "Universe"
+ },
+ "maxKart": "The bond thou hast nurtured hath finally matured.",
+ "maxSoz": "The innermost power of the {} Arcana hath been set free.",
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "2": {
+   "hiz": 1.15,
+   "serit": 0
+  },
+  "3": {
+   "hiz": 1.3,
+   "serit": 0
+  }
+ }
+}

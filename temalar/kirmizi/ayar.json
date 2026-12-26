@@ -1,0 +1,44 @@
+{
+ "sira": 2,
+ "etiket": "Joker",
+ "konum": "center",
+ "oyunKonum": "center",
+ "renk": {
+  "vurgu": "#ff2331",
+  "oyna": "#ff2331",
+  "zemin": "#0b0708",
+  "panel": "#3a1216",
+  "yazi": "#ffffff",
+  "soluk": "#d3bdbd"
+ },
+ "efekt": "kiymik",
+ "kostumFilm": {
+  "hiz": 0.58,
+  "an": 0.3,
+  "solma": 1
+ },
+ "oynaFilm": {
+  "hiz": 0.82
+ },
+ "hud": "onay",
+ "solKara": 0.6,
+ "solParlak": 1.55,
+ "oynaOnce": 720,
+ "gecisFilm": {
+  "1": {
+   "hiz": 1.25,
+   "cikis": "sol"
+  },
+  "2": {
+   "hiz": 1.35,
+   "cikis": "buyu"
+  }
+ },
+ "takvimSure": 3000,
+ "bagAd": "Confidant",
+ "bagSoz": "I am thou, thou art I...",
+ "bagGuc": 0.75,
+ "kahraman": "Joker",
+ "maxKart": "Thou hast turned a vow into a blood oath.",
+ "maxSoz": "Thou hast awakened to the ultimate secret of the {}..."
+}

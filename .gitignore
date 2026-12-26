@@ -1,0 +1,27 @@
+# Kişisel kayıtlar, tercihler ve oyun geçmişi
+bag.json
+hava.json
+kurulum.json
+secili.txt
+ses.txt
+birak.txt
+
+# Steam arayüz dökümleri, loglar ve ekran görüntüleri
+iskelet.json
+iskelet_oyun.json
+kayit.txt
+nobetci_kayit.txt
+nobetci_ilk.txt
+ekran_*.png
+*.log
+
+# Çalışma zamanı kilitleri ve geçici dosyalar
+*.kilit
+nobetci.dur
+_gecici/
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
