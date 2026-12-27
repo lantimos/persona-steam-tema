@@ -351,28 +351,33 @@ function tarihYaz() { if (!tarih || !aktif) return; const n = new Date(), z = oz
   else if (h === 'hava') sag = z ? `<svg viewBox="0 0 24 24" fill="${v}">${HSVG.yagmur}</svg><span>Gece yarısı<br>kanalı</span>` : havaVeri ? `<svg viewBox="0 0 24 24" fill="${v}">${HSVG[HAVA(havaVeri.kod)[0]]}</svg><b class="zx-derece">${Math.round(havaVeri.derece)}°</b><span>Bugün<br>${HAVA(havaVeri.kod)[1]}</span><span class="zx-soluk">Yarın<br>${HAVA(havaVeri.yarin)[1]}</span>` : '';
   else if (z) sag = (aktif.gece ? `<img src="${aktif.gece}">` : '') + '<em>Bugünlük yeter,<br>hadi uyuyalım!</em>';
   else { const y = oyunSayfasi ? onayVeri : 99.9, bek = y === '...'; sag = `<span>${oyunSayfasi ? 'Bu oyun kalbini<br>çaldı mı?' : 'Bu gece<br>oyun var mı?'}</span><u><s style="width:${typeof y === 'number' ? y : 0}%"></s></u><b class="zx-evet">${bek ? '...' : y == null ? 'oy yok' : 'EVET %' + String(y).replace('.', ',')}</b>`; }
-  const t = `<b>${n.getDate()}</b><span>${n.toLocaleDateString('tr', { month: 'long' })}<br>${n.toLocaleDateString('tr', { weekday: 'long' })}</span>` + sag; if (tarihYaz.son !== t) tarih.innerHTML = tarihYaz.son = t; }
-function onayDom() { const m = D.body.textContent.match(/\((?:%\s?(\d{1,3})|(\d{1,3})\s?%)\)/); return m ? +(m[1] || m[2]) : null; }
+  const t = `<b>${n.getDate()}</b><span>${n.toLocaleDateString('tr', { month: 'long' })}<br>${n.toLocaleDateString('tr', { weekday: 'long' })}</span>` + sag; if (tarihYaz.son !== t) tarih.innerHTML = tarihYaz.son = t;
+  tarih.title = h === 'onay' && !z && oyunSayfasi && onayBilgi ? onayBilgi : ''; }
+let onayBilgi = '';
 function aktifOyunId() {
-  const sat = D.querySelector('[zx-satir][zx-secili]'), sid = sat && kimlikten(sat.querySelector('img')); if (sid) return sid;
-  const w = W.innerWidth, solSag = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--zx-sol')) || 0; let ilk = null;
+  const w = W.innerWidth, solSag = parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--zx-sol')) || 0; let logo = null;
   for (const g of D.images) { const r = g.getBoundingClientRect(); if (!r.width || r.top > 480) continue; const s = g.currentSrc || g.src;
-    if (r.width > w * .4 && r.height > 80 && /hero|header/.test(s)) { const id = kimlikten(g); if (id) return id; }
-    if (!ilk && r.left >= solSag && !g.closest('#zx-bag,#zx-fal,#zx-ru')) ilk = kimlikten(g); }
-  return ilk || (bagEl && /^\d+$/.test(bagEl.dataset.id || '') ? bagEl.dataset.id : null);
+    if (r.width > w * .4 && r.height > 80 && /hero|header/.test(s) && !g.hasAttribute('zx-gizle')) { const id = kimlikten(g); if (id) return id; }
+    if (!logo && r.left >= solSag && /logo/.test(s) && !g.closest('#zx-bag,#zx-fal,#zx-ru')) logo = kimlikten(g); }
+  if (logo) return logo;
+  const sat = D.querySelector('[zx-satir][zx-secili]'), sid = sat && kimlikten(sat.querySelector('img'));
+  return sid || (bagEl && /^\d+$/.test(bagEl.dataset.id || '') ? bagEl.dataset.id : null);
 }
-function onayBak() { if ((aktif.hud || '') !== 'onay') return; const onb = depo.onay ||= {}; let y = null, id = null;
+function onayYorumla(v) {
+  if (v && typeof v === 'object') { const y = v.y ?? null, oy = v.oy || 0; return [y, y == null ? 'Steam inceleme oyu bulunamadı' : `Steam incelemeleri: %${String(y).replace('.', ',')} olumlu (${oy.toLocaleString('tr-TR')} oy)`]; }
+  return [typeof v === 'number' ? v : null, ''];
+}
+function onayBak() { if ((aktif.hud || '') !== 'onay') return; const onb = depo.onay ||= {}; let y = null, id = null, b = '';
   if (oyunSayfasi) { id = aktifOyunId();
-    if (id && id in onb) y = onb[id] ?? onayDom();
-    else if (id) { y = '...'; const son = onayBekleyen.get(id) || 0; if (Date.now() - son > 15000) { onayBekleyen.set(id, Date.now()); haberVer({ onayIstek: id }); } }
-    else y = onayDom(); }
-  if (y !== onayVeri || id !== onayId || onayBak.o !== oyunSayfasi) { onayVeri = y; onayId = id; onayBak.o = oyunSayfasi; tarihYaz(); } }
+    if (id && id in onb) [y, b] = onayYorumla(onb[id]);
+    else if (id) { y = '...'; b = 'Steam incelemeleri yükleniyor...'; const son = onayBekleyen.get(id) || 0; if (Date.now() - son > 15000) { onayBekleyen.set(id, Date.now()); haberVer({ onayIstek: id }); } } }
+  if (y !== onayVeri || id !== onayId || b !== onayBilgi || onayBak.o !== oyunSayfasi) { onayVeri = y; onayId = id; onayBilgi = b; onayBak.o = oyunSayfasi; tarihYaz(); } }
 // ---- fal: kartlar karisir, kutuphaneden bir oyun cikar
 const ortak = {}, ARKANA = ["Fool", "Magician", "Priestess", "Empress", "Emperor", "Hierophant", "Lovers", "Chariot", "Justice", "Hermit", "Fortune", "Strength", "Hanged Man", "Death", "Temperance", "Devil", "Tower", "Star", "Moon", "Sun", "Judgement", "World"], LAF = {"mavi": {"1": [["Junpei Iori", "Tray ben? What is that, French?!"]], "3": [["Mitsuru Kirijo", "Good boy. You get a treat."]], "4": [["Akihiko Sanada", "What am I, the chairman?!"]], "5": [["Shinjiro Aragaki", "Are you into this sort of thing?!? That's fine, but..."]], "6": [["Junpei Iori", "This is a tough case, even for Junpei Iori, Ace Detective."], ["Yukari Takeba", "Ace Detective? More like Stupei, Ace Defective."]], "7": [["Aigis", "Commencing ignore mode."]], "11": [["Koromaru", "Woof, woof!"]], "15": [["Tanaka", "I'll upload your picture to a dating site for ex-convicts."]], "16": [["Mutatsu", "I guess that sounds funny comin' from an alcohol-drinkin', cigar-smokin' monk, eh?"]], "18": [["Nozomi Suemitsu", "We eat! Our belly grows!"]], "21": [["Fuuka Yamagishi", "What do you think Christmas is about?"], ["Makoto Yuki", "Consumerism."]]}, "sari": {"0": [["Yu Narukami", "I'm sexier when I'm soaked."]], "1": [["Yosuke Hanamura", "Is there an HR department I can report you to?"]], "2": [["Yukiko Amagi", "Go! Go! Yaso-High! Go! To! Hell!"]], "4": [["Kanji Tatsumi", "Holy shit, the wardrobe malfunction was mine!"]], "6": [["Rise Kujikawa", "You dumb bear, that's my line!"]], "7": [["Chie Satonaka", "Dude, I was sitting right next to you! I even talked to you!"]], "8": [["Nanako Dojima", "Every day's great at your Junes!"]], "10": [["Naoto Shirogane", "Sorry, Teddie. Only people have human rights."]], "17": [["Teddie", "I gotta pee."]]}, "kirmizi": {"0": [["Igor", "Your rehabilitation will soon begin."]], "1": [["Morgana", "It's almost scary how good I am!"]], "3": [["Haru Okumura", "Give us back our tears!"]], "4": [["Yusuke Kitagawa", "This is prepawsterous! ...or something like that."]], "5": [["Sojiro Sakura", "A teacher and her student... So this sort of thing really does happen, huh?"]], "6": [["Ann Takamaki", "We're gonna die! We're so gonna die!"]], "7": [["Ryuji Sakamoto", "I think I cracked my ass..."]], "8": [["Goro Akechi", "I can't believe you actually did that."]], "9": [["Futaba Sakura", "Ugh, go to hell, Inari."]], "11": [["Justine", "Are you not ashamed, Caroline?"], ["Caroline", "My heart can't take this!"]], "12": [["Munehisa Iwai", "...with good prices for a punk like you."]], "13": [["Tae Takemi", "But maybe it was just what my careless little guinea pig deserved, huh?"]], "14": [["Sadayo Kawakami", "Wait, laundry!? Did you really have to call me for that?"]], "16": [["Shinya Oda", "Who is this guy? Your friend?"]], "19": [["Toranosuke Yoshida", "The highlight, though, was your yelling."]], "20": [["Sae Niijima", "It's hard to believe that a student could manage this alone."]]}}, ROMA = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 const bekleMs = t => new Promise(c => setTimeout(c, t)), sonFal = [];
 function izgara() { let e = D.querySelector('[zx-sol] [zx-satir]'); while (e && e !== D.body) { const o = getComputedStyle(e).overflowY; if (/auto|scroll/.test(o) && e.scrollHeight >= e.clientHeight) return e; e = e.parentElement; } return null; }
 function satirlar(g) { const u = g.getBoundingClientRect(), l = []; for (const i of g.querySelectorAll('img')) { let e = i; while (e.parentElement && e.parentElement !== g && (e.getBoundingClientRect().width < u.width * .55 || getComputedStyle(e).cursor !== 'pointer')) e = e.parentElement; const r = e.getBoundingClientRect(), ad = e.textContent.trim(); if (ad && r.height > 16 && r.height < 46) l.push({ ad, e, id: kimlikten(i) || ad, y: g.scrollTop + r.top - u.top }); } return l; }
-const kimlikten = g => { const m = g && (g.currentSrc || g.src || '').match(/(?:assets|customimages|librarycache|apps)\/(\d{2,9})(?=\D|$)/); return m ? m[1] : null; };
+const kimlikten = g => { const m = g && (g.currentSrc || g.src || '').match(/(?:assets|customimages|librarycache|apps)\/(\d{2,9})(?=[\/_.]|p\.)/); return m ? m[1] : null; };
 const OZEL = { 1113000: 0, 1687950: 1, 2161700: 21 };          // P4G, P5R, P3R kendi kartlarina
 function arkanaBul(id) { if (id in OZEL) return OZEL[id]; let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) % 22; }   // her oyunun karti hep ayni
 const yazi = t => { const e = D.createElement('i'); e.textContent = t; return e.innerHTML; };
@@ -621,7 +626,7 @@ W.__zx = {
     return 'tamam ' + W.innerWidth + 'x' + W.innerHeight + ' renk:' + kuralSay;
   },
   hava(v) { havaVeri = v; tarihYaz(); },
-  onay(id, v) { onayBekleyen.delete(id); const onb = depo.onay ||= {}; if (v !== 'hata') onb[id] = v; if (onayId === id) { onayVeri = v === 'hata' || v == null ? onayDom() : v; tarihYaz(); } },
+  onay(id, v) { onayBekleyen.delete(id); const onb = depo.onay ||= {}; if (v !== 'hata') onb[id] = v; if (onayId === id) { [onayVeri, onayBilgi] = v === 'hata' ? [null, 'Steam incelemeleri alınamadı'] : onayYorumla(v); tarihYaz(); } },
   baglar(v) { baglar = v || {}; },
   bekle() { if (kuyruk) { const k = kuyruk; kuyruk = null; return Promise.resolve(k); } return new Promise(c => { haber = c; }); },
   stil: () => D.styleSheets.length,
