@@ -397,11 +397,11 @@ class Pencere(threading.Thread):
 def json_al(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ters-kose-steam-temasi'}), timeout=15) as r: return json.loads(r.read())
 def onay_al(appid):
-    """Oyunun Steam'deki olumlu inceleme yüzdesi (resmi histogram JSON, anahtar istemez)."""
+    """Oyunun Steam'deki olumlu inceleme yüzdesi ve toplam oy sayısı (resmi histogram JSON)."""
     v = json_al(f'https://store.steampowered.com/appreviewhistogram/{appid}?l=english'); r = v.get('results') or {}
     l = r.get('rollups') or r.get('recent') or r.get('weeks') or []
     up = sum(int(x.get('recommendations_up') or 0) for x in l); tot = up + sum(int(x.get('recommendations_down') or 0) for x in l)
-    return round(up * 1000 / tot) / 10 if tot else None
+    return {'y': round(up * 1000 / tot) / 10, 'oy': tot} if tot else {'y': None, 'oy': 0}
 def konum_bul():
     """Kabaca nerede olduğunu internet adresinden bulur. Yaklaşık 10 km'ye yuvarlar, diske ve kayda yazmaz."""
     for url in ('https://ipwho.is/?fields=success,latitude,longitude', 'https://free.freeipapi.com/api/json'):
