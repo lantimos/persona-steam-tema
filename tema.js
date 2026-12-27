@@ -236,7 +236,7 @@ function sahne() { ark = el('div', 'zx-ark', '<i></i><i></i><p></p><div id="zx-s
 let efektAd = null;
 const TURLER = { baloncuk: ['damla', 'damla', 'leke'], kiymik: ['leke', 'yirtik', 'firca'], cizgi: ['firca', 'firca', 'leke'] };
 function parcacik() { const k = ark.children[2], t = aktif.efekt || 'kiymik'; if (efektAd === aktif.ad) return; efektAd = aktif.ad; k.className = 'zx-' + t; k.innerHTML = ''; const v = yaz(aktif.p.vurgu, 1);
-  parcalar = []; for (let i = 0; i < 5; i++) { const e = D.createElement('s'), tur = (TURLER[t] || TURLER.kiymik)[i % 3], b = tur === 'firca' ? rast(60, 190) : rast(16, 78); e.style.cssText = `width:${b.toFixed(0)}px;height:${b.toFixed(0)}px;opacity:${rast(.25, .62).toFixed(2)}`; e.innerHTML = ciz(tur, i % 4 === 3 ? '#fff' : v); k.append(e); parcalar.push({ e, i, yan: t === 'cizgi', an: null }); } akit(); }
+  parcalar = []; for (let i = 0; i < (t === 'yok' ? 0 : 5); i++) { const e = D.createElement('s'), tur = (TURLER[t] || TURLER.kiymik)[i % 3], b = tur === 'firca' ? rast(60, 190) : rast(16, 78); e.style.cssText = `width:${b.toFixed(0)}px;height:${b.toFixed(0)}px;opacity:${rast(.25, .62).toFixed(2)}`; e.innerHTML = ciz(tur, i % 4 === 3 ? '#fff' : v); k.append(e); parcalar.push({ e, i, yan: t === 'cizgi', an: null }); } akit(); }
 function akit() {                                       // her parcaya kendine ait kivrimli bir yol
   const g = W.innerWidth, h = W.innerHeight; if (sakin()) return;
   for (const p of parcalar) { if (p.an) p.an.cancel(); const n = 7, x = rast(-.05, 1) * g, sal = rast(30, 130), d = rast(-1, 1) * 320, f = rast(0, 6.28), y0 = rast(-.1, .55) * h, kare = [];

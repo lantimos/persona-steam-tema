@@ -4,6 +4,7 @@ import base64, json, os, re, select, socket, struct, subprocess, sys, threading,
 BURASI = os.path.dirname(os.path.abspath(__file__)); WIN = os.name == 'nt'
 GIZLI = {'creationflags': 0x08000000} if WIN else {}
 gunluk = None
+if '--sessiz' in sys.argv: sys.stdout = sys.stderr = open(os.devnull, 'w', encoding='utf8')      # görünmez çalışırken ekran yok, yazmaya kalkınca Windows hata verir
 yazkilit = threading.Lock()
 def soyle(*a, sessiz=False):
   with yazkilit:
@@ -589,10 +590,10 @@ if __name__ == '__main__':
     n = otekileri_kapat() if WIN else 0
     tutulan = tut() if WIN else None
     gunluk = open(os.path.join(BURASI, 'kayit.txt'), 'a' if '--devam' in sys.argv else 'w', encoding='utf8')
-    soyle(f'Başladı, sürüm 24, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
+    soyle(f'Başladı, sürüm 26, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
     if WIN and not os.path.exists(os.path.join(BURASI, 'kurulum.json')):
         r = subprocess.run([sys.executable, os.path.join(BURASI, 'steam_nobetci.pyw'), '--kur'], capture_output=True, text=True, errors='replace', stdin=subprocess.DEVNULL, **GIZLI); soyle('Kalıcı kurulum yapıldı' if not r.returncode else 'Kalıcı kurulum olmadı: ' + r.stderr[-300:])
     try: kod = main()
     except KeyboardInterrupt: kod = 0
-    except Exception as e: soyle('Hata:', type(e).__name__, e); raise
+    except Exception as e: import traceback; soyle('Hata:', type(e).__name__, e, traceback.format_exc()[-900:]); raise
     sys.stdout and sys.stdout.flush(); os._exit(kod or 0)

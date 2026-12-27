@@ -47,14 +47,14 @@ def karar(k):
 def nobet():
     kilit = kilitle('nobetci.kilit')
     if kilit is None: return
-    ben = os.path.getmtime(__file__); birak = 0; bos = 0; okunmadi = 0; yaz('nöbet başladı, no', os.getpid())
+    ben = os.path.getmtime(__file__); birak = 0; bos = 0; okunmadi = 0; tekrar = (0, 0); yaz('nöbet başladı, no', os.getpid())
     while True:
         time.sleep(3)
         if os.path.exists(Y('nobetci.dur')): yaz('nöbet durduruldu'); return
         if os.path.getmtime(__file__) != ben:
             try: compile(open(__file__, encoding='utf8').read(), __file__, 'exec')
             except SyntaxError as e: yaz('yeni nöbetçi bozuk, eskisiyle devam:', e); ben = os.path.getmtime(__file__); continue
-            yaz('nöbetçi güncellendi'); kilit.close(); subprocess.Popen([pythonw(), os.path.abspath(__file__)], cwd=BURASI, **GIZLI); return
+            yaz('nöbetçi güncellendi'); kilit.close(); subprocess.Popen([pythonw(), os.path.abspath(__file__)], cwd=BURASI, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **GIZLI); return
         pid = steam_pid()
         if not pid or pid == birak or oku('birak.txt') == str(pid): bos = 0; continue
         if tutan_var('calisan.kilit'): bos = 0; continue                       # tema zaten çalışıyor
@@ -71,10 +71,13 @@ def nobet():
         yaz('Steam açık, tema giydiriliyor'); ek = ['--sessiz'] + (['--arkada'] if re.search(r'\s-silent\b', k) else []); bos = 0
         with open(Y('nobetci_ilk.txt'), 'w') as f: f.write(str(pid))
         while True:
-            kod = subprocess.run([pythonw(), Y('steam_tema.py'), *ek], cwd=BURASI, stdin=subprocess.DEVNULL, **GIZLI).returncode
+            kod = subprocess.run([pythonw(), Y('steam_tema.py'), *ek], cwd=BURASI, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **GIZLI).returncode
             if kod != GUNCELLENDI or os.path.exists(Y('nobetci.dur')): break
             ek = ['--sessiz', '--devam']
         yaz('tema bitti, kod', kod)
+        if kod not in (0, KAPANDI, GUNCELLENDI):                               # çökmüş: hemen küsme, iki kere daha dene
+            pid = steam_pid(); tekrar = (pid, tekrar[1] + 1 if tekrar[0] == pid else 1)
+            if tekrar[1] < 3: yaz('tema çöktü, yeniden deneniyor', tekrar[1]); time.sleep(5); continue
         if kod != KAPANDI: birak = steam_pid()                                 # elle çıkarıldı ya da olmadı: bu açılışta bir daha deneme
 
 def kisayollar():
