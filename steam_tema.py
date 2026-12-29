@@ -6,6 +6,20 @@ GIZLI = {'creationflags': 0x08000000} if WIN else {}
 gunluk = None
 if '--sessiz' in sys.argv: sys.stdout = sys.stderr = open(os.devnull, 'w', encoding='utf8')      # görünmez çalışırken ekran yok, yazmaya kalkınca Windows hata verir
 yazkilit = threading.Lock()
+def dil_bul():
+    """Steam'in dili Türkçeyse 'tr', değilse 'en'. dil.txt içine tr ya da en yazılırsa o geçerli."""
+    try:
+        with open(os.path.join(BURASI, 'dil.txt'), encoding='utf-8-sig') as f: a = f.read().strip().lower()[:2]
+        if a in ('tr', 'en'): return a
+    except OSError: pass
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam') as k: a = str(winreg.QueryValueEx(k, 'Language')[0]).lower()
+        if a: return 'tr' if a == 'turkish' else 'en'
+    except (OSError, ImportError): pass
+    try: import ctypes; return 'tr' if ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3ff == 0x1f else 'en'
+    except (AttributeError, OSError, ImportError): return 'en'
+DIL = dil_bul(); cv = lambda tr, en: tr if DIL == 'tr' else en
 def soyle(*a, sessiz=False):
   with yazkilit:
     s = ' '.join(map(str, a)); sessiz or print(s, flush=True); gunluk and gunluk.write(f'{datetime.datetime.now():%H:%M:%S} {s}\n'); gunluk and gunluk.flush()
@@ -123,7 +137,7 @@ def kostumler(var='persona'):
         ay = os.path.join(kl, 'ayar.json'); b = {}
         if os.path.exists(ay):
             try: b = json.loads(oku(ay))
-            except ValueError as e: soyle(f'{ad}/ayar.json bozuk, resimdeki renkleri kullanıyorum: {e}')
+            except ValueError as e: soyle(cv(f'{ad}/ayar.json bozuk, resimdeki renkleri kullanıyorum: {e}', f'{ad}/ayar.json is broken, using the colors of the picture: {e}'))
         l.append((ad, b, kl))
     return sorted(l, key=lambda x: x[1].get('sira', 99))
 
@@ -169,11 +183,11 @@ def tarot_varliklari(var):
         if not os.path.isdir(y): continue
         l += [(f'rk_{f}_{os.path.splitext(g)[0]}', os.path.join(y, g)) for g in dosyalar(y)]
         try: rkb[f] = json.loads(oku(os.path.join(y, 'rk.json')))
-        except (OSError, ValueError) as e: soyle(f'tarot/rank/{f}/rk.json okunamadı:', e)
+        except (OSError, ValueError) as e: soyle(cv(f'tarot/rank/{f}/rk.json okunamadı:', f'could not read tarot/rank/{f}/rk.json:'), e)
     try:
         laf = json.loads(oku(os.path.join(fal, 'laflar.json'))); laf = laf if isinstance(laf, dict) else {}
     except OSError: pass
-    except ValueError as e: soyle('tarot/laflar.json bozuk, atlıyorum:', e)
+    except ValueError as e: soyle(cv('tarot/laflar.json bozuk, atlıyorum:', 'tarot/laflar.json is broken, skipping it:'), e)
     laf['rk'] = rkb
     return [(t, y) for t, y in l if os.path.isfile(y) and os.path.splitext(y)[1].lower() in MIME and os.path.getsize(y) <= 8_000_000], laf
 def liste_yap(var, secili, ana, buyuk):
@@ -202,6 +216,7 @@ def giydir(hat, secili, ana, var='persona'):
     """Temayı ilk kare için gerekenlerle hemen giydirir; kalanı arkadan getirecek üreteci de verir."""
     d = hat.js(oku(os.path.join(BURASI, 'tema.js')))
     if d != 'yuklendi': return d, None
+    hat.js(f'__zx.dil({json.dumps(dil_bul())})')
     hat.js(f'__zx.varyasyon({json.dumps(var)},{json.dumps(varyasyonlar())})')
     buyuk = hat.js('innerWidth>=700&&innerHeight>=420'); l, laf = liste_yap(var, secili, ana, buyuk); l = [(o, ad, t, y, anahtar(y)) for o, ad, t, y in l]
     var_olan = set(hat.js('__zx.depoda()'))
@@ -303,8 +318,8 @@ class Bekci(threading.Thread):
         son = 0
         while not s.dur and not s.alarm:
             disari, pidler = baglar(calistir('netstat', '-ano', '-p', 'TCP'), s.port); y = pidler - {os.getpid()}
-            if disari: s.alarm = 'Kapı dışarıya açık çıktı'
-            elif y: s.alarm = 'Kapıya bizden başka biri bağlandı: ' + ', '.join(f'{program_adi(p)} ({p})' for p in y)
+            if disari: s.alarm = cv('Kapı dışarıya açık çıktı', 'The debug port is reachable from outside')
+            elif y: s.alarm = cv('Kapıya bizden başka biri bağlandı: ', 'Another program connected to the debug port: ') + ', '.join(f'{program_adi(p)} ({p})' for p in y)
             if time.time() - son > 20: son = time.time(); s.ram = steam_ram()
             time.sleep(1)
 def steam_ram():
@@ -329,7 +344,7 @@ class Pencere(threading.Thread):
             try: s.calis()
             except Exception as e:
                 if not s.dur and not s.o.dur:
-                    if s.hazir is None: s.kotu += 1; soyle('pencere atlandı:', s.ad[:40], type(e).__name__, str(e)[:160])
+                    if s.hazir is None: s.kotu += 1; soyle(cv('pencere atlandı:', 'window skipped:'), s.ad[:40], type(e).__name__, str(e)[:160])
             s.hazir = False
             if s.h: s.h.kapat()
             time.sleep(.6)
@@ -478,8 +493,8 @@ class Ofis:
         return '\n'.join(q for c, q in s.boyalar.get(a, []) if not c or not c.isdisjoint(k))
     def sec(s, ad, kimden):
         v = varyasyonu(ad, s.var)
-        if v != s.var: s.var = v; varyasyon_yaz(v); soyle('varyasyon:', v)
-        s.secili = ad; soyle('kostüm:', ad)
+        if v != s.var: s.var = v; varyasyon_yaz(v); soyle(cv('varyasyon:', 'set:'), v)
+        s.secili = ad; soyle(cv('kostüm:', 'costume:'), ad)
         for p in list(s.pencereler.values()):
             if p is not kimden and p.hazir:
                 try: p.h.yolla_js(f'window.__zx&&__zx.giy({json.dumps(ad)})')
@@ -505,7 +520,7 @@ def imza(var='persona'):
         for kok, _, ds in os.walk(taban):
             if '_gecici' in kok or '__pycache__' in kok: continue
             for f in ds:
-                if f.endswith(('.js', '.py', '.jpg', '.jpeg', '.png', '.webp', '.webm', '.wav', '.ogg', '.m4a', '.mp3', '.ttf', '.otf', '.woff2')) and f != 'foto.png' or f in ('ayar.json', 'hava.json', 'laflar.json', 'rk.json'):
+                if f.endswith(('.js', '.py', '.jpg', '.jpeg', '.png', '.webp', '.webm', '.wav', '.ogg', '.m4a', '.mp3', '.ttf', '.otf', '.woff2')) and f != 'foto.png' or f in ('ayar.json', 'hava.json', 'laflar.json', 'rk.json', 'dil.txt'):
                     try: l[os.path.join(kok, f)] = os.stat(os.path.join(kok, f)).st_mtime_ns
                     except OSError: pass
     return l
@@ -530,28 +545,28 @@ def oyun_acik():
     except OSError: return 0
 YENIDEN = 42; KAPANDI = 43; SESSIZ = '--sessiz' in sys.argv
 def uyar(m):
-    if SESSIZ and WIN: import ctypes; ctypes.windll.user32.MessageBoxW(0, m, 'Ters Köşe, Steam teması', 0x40030)
+    if SESSIZ and WIN: import ctypes; ctypes.windll.user32.MessageBoxW(0, m, cv('Ters Köşe, Steam teması', 'Persona Steam theme'), 0x40030)
 
 def main():
     deneme = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[1] == '--deneme' else 0
     exe = None; port = deneme
     if not deneme:
         exe = steam_yolu(); port = acik_mi() and acik_kapi()
-        if port: soyle('Steam zaten temaya hazır açık, bağlanıyorum.')
+        if port: soyle(cv('Steam zaten temaya hazır açık, bağlanıyorum.', 'Steam is already running with the theme port, connecting.'))
         else:
             if acik_mi():
                 if oyun_acik():
-                    soyle('Steam temasız açık ve bir oyun çalışıyor görünüyor.')
+                    soyle(cv('Steam temasız açık ve bir oyun çalışıyor görünüyor.', 'Steam is open without the theme and a game seems to be running.'))
                     if SESSIZ: return
-                    if input('Steam\'i yine de kapatayım mı? (e/h): ').strip().lower() != 'e': return
-                soyle('Steam kapatılıp temalı açılıyor...'); subprocess.Popen([exe, '-shutdown']); son = time.time() + 60
+                    if input(cv('Steam\'i yine de kapatayım mı? (e/h): ', 'Close Steam anyway? (y/n): ')).strip().lower() not in ('e', 'y'): return
+                soyle(cv('Steam kapatılıp temalı açılıyor...', 'Restarting Steam with the theme...')); subprocess.Popen([exe, '-shutdown']); son = time.time() + 60
                 while acik_mi() and time.time() < son: time.sleep(1)
-                if acik_mi(): soyle('Steam kapanmadı. Elle kapatıp tekrar dene.'); return
+                if acik_mi(): soyle(cv('Steam kapanmadı. Elle kapatıp tekrar dene.', 'Steam did not close. Close it yourself and try again.')); return
                 time.sleep(2)
-            port = bos_port(); subprocess.Popen([exe, '-cef-enable-debugging', '-devtools-port', str(port), *(['-silent'] if '--arkada' in sys.argv else [])], cwd=os.path.dirname(exe)); soyle('Steam açılıyor, bekliyorum...')
+            port = bos_port(); subprocess.Popen([exe, '-cef-enable-debugging', '-devtools-port', str(port), *(['-silent'] if '--arkada' in sys.argv else [])], cwd=os.path.dirname(exe)); soyle(cv('Steam açılıyor, bekliyorum...', 'Waiting for Steam to start...'))
     var = varyasyon_oku(); sf = secili_dosya(var); adlar = [k[0] for k in kostumler(var)]
     if not adlar: var = 'persona'; sf = secili_dosya(var); adlar = [k[0] for k in kostumler(var)]
-    if not adlar: soyle('temalar klasöründe "ana" resmi olan kostüm yok.'); return
+    if not adlar: soyle(cv('temalar klasöründe "ana" resmi olan kostüm yok.', 'No costume with an "ana" (main) picture in the temalar folder.')); return
     son_ad = oku(sf).strip() if os.path.exists(sf) else ''
     o = Ofis(son_ad if son_ad in adlar else adlar[0], var); bekci = Bekci(port)
     if not deneme: bekci.start()
@@ -560,14 +575,14 @@ def main():
     try:
         while True:
             t = tus(); simdi = time.time()
-            if t == 'q': soyle('Tema çıkarılıyor. Kapı Steam kapanana kadar açık kalır; işin bitince Steam\'i kapatıp aç.'); birak_yaz(); break
+            if t == 'q': soyle(cv('Tema çıkarılıyor. Kapı Steam kapanana kadar açık kalır; işin bitince Steam\'i kapatıp aç.', 'Removing the theme. The port stays open until Steam closes, so restart Steam when you are done.')); birak_yaz(); break
             if t == 'f':
                 a = next((p for p in o.pencereler.values() if p.ana and p.hazir), None)
                 if a:
-                    try: h = Hat(a.x['webSocketDebuggerUrl'], 6); open(os.path.join(BURASI, 'foto.png'), 'wb').write(base64.b64decode(h.sor('Page.captureScreenshot', format='png')['data'])); h.kapat(); o.yazilan.clear(); soyle('foto.png kaydedildi')
-                    except HATA as e: soyle('fotoğraf çekilemedi, Steam penceresi önde olsun:', e)
-            if t == 'r': soyle(f'Steam toplam {steam_ram()} MB, temalı pencere {sum(bool(p.hazir) for p in o.pencereler.values())}')
-            if bekci.alarm: soyle(f'!!! {bekci.alarm}. Steam\'i kapatıyorum.'); subprocess.Popen([exe, '-shutdown']); uyar(f'{bekci.alarm}.\n\nGüvenlik için Steam kapatıldı. Tanımadığın bir program görüyorsan kontrol et.'); return
+                    try: h = Hat(a.x['webSocketDebuggerUrl'], 6); open(os.path.join(BURASI, 'foto.png'), 'wb').write(base64.b64decode(h.sor('Page.captureScreenshot', format='png')['data'])); h.kapat(); o.yazilan.clear(); soyle(cv('foto.png kaydedildi', 'Saved foto.png'))
+                    except HATA as e: soyle(cv('fotoğraf çekilemedi, Steam penceresi önde olsun:', 'Could not take a screenshot, bring the Steam window to the front:'), e)
+            if t == 'r': soyle(cv(f'Steam toplam {steam_ram()} MB, temalı pencere {sum(bool(p.hazir) for p in o.pencereler.values())}', f'Steam uses {steam_ram()} MB in total, themed windows: {sum(bool(p.hazir) for p in o.pencereler.values())}'))
+            if bekci.alarm: soyle(cv(f'!!! {bekci.alarm}. Steam\'i kapatıyorum.', f'!!! {bekci.alarm}. Closing Steam.')); subprocess.Popen([exe, '-shutdown']); uyar(cv(f'{bekci.alarm}.\n\nGüvenlik için Steam kapatıldı. Tanımadığın bir program görüyorsan kontrol et.', f'{bekci.alarm}.\n\nSteam was closed for safety. If you see a program you do not recognise, check it.')); return
             if o.var != yazilan_var: yazilan_var = o.var; yazildi = o.secili; open(secili_dosya(o.var), 'w', encoding='utf8').write(yazildi)
             elif o.secili != yazildi: yazildi = o.secili; open(secili_dosya(o.var), 'w', encoding='utf8').write(yazildi)
             # dosya güncellendi mi: yazma bitsin diye 1,5 sn bekle, sonra kendini yenile
@@ -577,14 +592,14 @@ def main():
                     if degisim and y == bekleyen and simdi - degisim > 1.8:
                         py = os.path.abspath(__file__); pydegisti = y.get(py) != eski.get(py); eski = y; degisim = 0
                         try:
-                            if pydegisti: compile(oku(py), py, 'exec'); soyle('Program güncellendi, yeniden başlıyor. Steam açık kalıyor.'); cik = YENIDEN; return cik
-                            soyle('Tema güncellendi, yenileniyor.'); o.surum += 1; o.yazilan.clear()
-                        except SyntaxError as e: soyle('yeni program bozuk geldi, eskisiyle devam:', e)
+                            if pydegisti: compile(oku(py), py, 'exec'); soyle(cv('Program güncellendi, yeniden başlıyor. Steam açık kalıyor.', 'Program updated, restarting. Steam stays open.')); cik = YENIDEN; return cik
+                            soyle(cv('Tema güncellendi, yenileniyor.', 'Theme updated, reloading.')); o.surum += 1; o.yazilan.clear()
+                        except SyntaxError as e: soyle(cv('yeni program bozuk geldi, eskisiyle devam:', 'The new program is broken, keeping the old one:'), e)
                     elif not degisim or y != bekleyen: degisim = simdi; bekleyen = y
             try: liste = pencereler(port); cevap = simdi
             except (OSError, ValueError):
-                if cevap and simdi - cevap > 12: soyle('Steam kapandı.'); return KAPANDI
-                if not cevap and simdi - baslangic > 240: soyle('Steam 4 dakikada kapıyı açmadı, bırakıyorum.'); return
+                if cevap and simdi - cevap > 12: soyle(cv('Steam kapandı.', 'Steam closed.')); return KAPANDI
+                if not cevap and simdi - baslangic > 240: soyle(cv('Steam 4 dakikada kapıyı açmadı, bırakıyorum.', 'Steam did not open the port within 4 minutes, giving up.')); return
                 time.sleep(1); continue
             canli = {x['id'] for x in liste}
             for i in [i for i in o.pencereler if i not in canli]: p = o.pencereler.pop(i); p.dur = True; p.kes()
@@ -603,15 +618,15 @@ def main():
         for p in o.pencereler.values(): p.kes()
 
 if __name__ == '__main__':
-    if WIN and not SESSIZ: os.system('title Ters Kose - Steam temasi')
-    print('TERS KÖŞE\n  f = fotoğraf çek (foto.png)\n  r = Steam kaç RAM yiyor\n  q = temayı çıkar, Steam açık kalsın\nBu pencere açık kaldığı sürece tema durur, güncelleme gelince kendi yenilenir.\n')
+    if WIN and not SESSIZ: os.system(cv('title Ters Kose - Steam temasi', 'title Persona Steam Theme'))
+    print(cv('TERS KÖŞE\n  f = fotoğraf çek (foto.png)\n  r = Steam kaç RAM yiyor\n  q = temayı çıkar, Steam açık kalsın\nBu pencere açık kaldığı sürece tema durur, güncelleme gelince kendi yenilenir.\n', 'PERSONA STEAM THEME\n  f = take a screenshot (foto.png)\n  r = show how much RAM Steam uses\n  q = remove the theme, keep Steam open\nThe theme stays on while this window is open, and reloads itself when files change.\n'))
     n = otekileri_kapat() if WIN else 0
     tutulan = tut() if WIN else None
     gunluk = open(os.path.join(BURASI, 'kayit.txt'), 'a' if '--devam' in sys.argv else 'w', encoding='utf8')
-    soyle(f'Başladı, sürüm 28, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
+    soyle(cv('Başladı, sürüm 29, no ', 'Started, version 29, pid ') + str(os.getpid()) + (cv(' (görünmez)', ' (hidden)') if SESSIZ else '') + (cv(', eski kopya kapatıldı: ', ', closed old copies: ') + str(n) if n else ''), sessiz=not n)
     if WIN and not os.path.exists(os.path.join(BURASI, 'kurulum.json')):
-        r = subprocess.run([sys.executable, os.path.join(BURASI, 'steam_nobetci.pyw'), '--kur'], capture_output=True, text=True, errors='replace', stdin=subprocess.DEVNULL, **GIZLI); soyle('Kalıcı kurulum yapıldı' if not r.returncode else 'Kalıcı kurulum olmadı: ' + r.stderr[-300:])
+        r = subprocess.run([sys.executable, os.path.join(BURASI, 'steam_nobetci.pyw'), '--kur'], capture_output=True, text=True, errors='replace', stdin=subprocess.DEVNULL, **GIZLI); soyle(cv('Kalıcı kurulum yapıldı', 'Installed permanently') if not r.returncode else cv('Kalıcı kurulum olmadı: ', 'Permanent install failed: ') + r.stderr[-300:])
     try: kod = main()
     except KeyboardInterrupt: kod = 0
-    except Exception as e: import traceback; soyle('Hata:', type(e).__name__, e, traceback.format_exc()[-900:]); raise
+    except Exception as e: import traceback; soyle(cv('Hata:', 'Error:'), type(e).__name__, e, traceback.format_exc()[-900:]); raise
     sys.stdout and sys.stdout.flush(); os._exit(kod or 0)

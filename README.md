@@ -1,36 +1,44 @@
-# Persona + JoJo Steam Tema
+# Persona + JoJo Steam Theme
 
-Windows Steam istemcisi için **Persona (`P3R` / `P4G` / `P5R`)** ve **JoJo's Bizarre Adventure (`Part 2` / `Part 5` / `Part 7`)** kostümlü, sesli ve hareketli arayüz teması.
+**English** | [Türkçe](README.tr.md)
 
-**Steam'in hiçbir dosyasına dokunmaz.** Ek Python paketi istemez; yalnızca Python standart kütüphanesiyle çalışır.
+A costumed, voiced and animated theme for the Windows Steam client, based on **Persona** (`P3R` / `P4G` / `P5R`) and **JoJo's Bizarre Adventure** (`Part 2` / `Part 5` / `Part 7`).
 
-## Özellikler
-- **6 kostüm, 2 varyasyon:** Steam içinden tek tıkla **Persona** (`Makoto` / `Yu` / `Joker`) ve **JoJo** (`Joseph` / `Giorno` / `Johnny`) arasında geçiş yapabilirsin.
-- **Gerçek Rank Up sahneleri:** Her oyun oynama sürene göre 1'den 10'a (`Rank Max`) yükselir; Persona'da P3R/P4G/P5R'nin kendi Rank Up animasyonları oyununun adı ve kartıyla oynar, JoJo'da animeden eyecatch sahneleri ve karakter replikleri girer.
-- **Tarot falı ("Ne oynasam?"):** Kartlar P3R ses efektleriyle karılır, kütüphanenden bir oyun seçer; karttaki karakter Japonca konuşur, İngilizce repliği ekranda çıkar.
-- **6 kanallı ses ayar paneli:** Sağ alttaki `Ses ayarı` düğmesiyle Hepsi, Tıklama, Geçişler, Oyna tuşu, Karakterler ve Fal/Rank Up seviyelerini ayrı ayrı ayarlayabilir veya tamamen kapatabilirsin.
-- **Canlı sayfa tespiti & akıcı geçişler:** Steam güncellemesinde değişen rastgele CSS sınıf adlarına bağlı kalmadan arayüzü tanır; kostüm/varyasyon geçişleri önceden hazır tutulduğu için takılmadan değişir.
-- **Yerel güvenlik bekçisi:** Steam'in yerel geliştirici kapısı (`127.0.0.1`) rastgele bir portta açılır; dışarıdan ya da başka bir uygulamadan bağlantı görülürse Steam'i otomatik kapatır.
-- **Tek tıkla geri alma & güncelleme kontrolü:** `BASLAT.bat` içinden tek tıkla her şeyi sıfır izle kaldırabilir veya kişisel kayıtlarını bozmadan GitHub'dan güncelleyebilirsin.
+**It does not touch any Steam files.** It needs no extra Python packages, only the standard library.
 
-## Gereksinimler
+## Features
+- **6 costumes in 2 sets:** switch between **Persona** (`Makoto` / `Yu` / `Joker`) and **JoJo** (`Joseph` / `Giorno` / `Johnny`) with one click inside Steam.
+- **Real Rank Up scenes:** every game goes from Rank 1 to Rank Max as you play it. Persona costumes use the Rank Up animations of P3R, P4G and P5R with your game's name and card. JoJo costumes use eyecatch scenes from the anime and character lines.
+- **Tarot reading ("What to play?"):** the cards are shuffled and pick a game from your library. The character on the card speaks Japanese, with the line in English on screen.
+- **Live player count:** the game page shows how many people are playing right now, next to your play time.
+- **Dark Hour:** with the Makoto costume, P3R's Dark Hour transition plays at midnight and Steam stays green for an hour. Click the date in the top right corner to preview it.
+- **Sound panel:** separate levels for master, clicks, transitions, play button, characters and tarot / Rank Up, or mute everything.
+- **Security watchdog:** Steam's local developer port (`127.0.0.1`) is opened on a random port. If anything else connects to it, Steam is closed automatically.
+- **One-click undo and updates** from `START.bat`. Updates keep your personal settings.
+
+## Requirements
 - Windows 10 / 11
-- [Python 3.10+](https://www.python.org/downloads/) (`Add python.exe to PATH` işaretli)
-- Steam (konumu Windows Kayıt Defteri'nden otomatik tespit edilir)
+- [Python 3.10+](https://www.python.org/downloads/) (tick `Add python.exe to PATH`)
+- Steam (found automatically through the Windows registry)
 
-## Kullanım
-1. Depoyu indir (`Code → Download ZIP` ya da `git clone https://github.com/lantimos/persona-steam-tema.git`).
-2. ZIP indirdiysen klasöre ayıkla ve **`BASLAT.bat`** dosyasına çift tıkla:
-   - **`[1] Temayı Başlat (Geçici)`**: Siyah pencere açıkken tema aktif olur; kapatınca Steam eski haline döner.
-   - **`[2] Kalıcı Kur`**: Windows başlangıcına sessiz nöbetçi + masaüstüne `Steam Temali` ve `Steam Temasiz` kısayollarını ekler.
-   - **`[3] Steam'i Temasız Aç`**: CS2 gibi anti-cheat korumalı oyunlara girmeden önce Steam'i tamamen saf açar.
-   - **`[4] Her Şeyi Geri Al`**: Başlangıç kaydını, kısayolları ve nöbetçiyi kaldırır (`KALICIYI_GERI_AL.bat` da aynı işi yapar).
-   - **`[5] Güncelleme Kontrol Et`**: GitHub'daki son değişiklikleri kontrol eder ve istersen kişisel kayıtlarını koruyarak çeker.
-   - **`[6] Tanı / Debug Raporu`**: Sorun yaşarsan Python, Steam ve son kayıt bilgilerini özetler.
+## How to use
+1. Download the repository (`Code → Download ZIP`, or `git clone https://github.com/lantimos/persona-steam-tema.git`).
+2. If you downloaded the ZIP, extract it, then double-click **`START.bat`**:
+   - **`[1] Start the theme`**: temporary. The theme is on while the black window is open.
+   - **`[2] Install permanently`**: the theme loads whenever Steam starts. Adds `Steam Themed` and `Steam Unthemed` shortcuts to your desktop.
+   - **`[3] Open Steam without the theme`**: use this before playing games with anti-cheat, such as CS2.
+   - **`[4] Undo everything`**: removes the startup entry, the shortcuts and the watcher (`UNINSTALL.bat` does the same).
+   - **`[5] Check GitHub for updates`**
+   - **`[6] Debug report`**: if something is wrong, run this and paste the output into an issue.
 
-## Kendi Kostümünü Ekleme
-`temalar/` içinde yeni bir klasör açıp içine `ana.jpg` (1920×1080+) koyman yeterli; renk paleti resimden otomatik çıkarılır. İsteğe bağlı olarak `oyun.jpg`, `sol.jpg`, `oyna.webp`, hareketli `.webm` klipleri, sesler ve `ayar.json` ekleyebilirsin.
+## Language
+The theme is Turkish if your Steam is in Turkish, and English otherwise. To choose yourself, put a file called `dil.txt` containing `en` or `tr` in the theme folder.
 
-## Uyarılar
-- Anti-cheat korumalı rekabetçi oyunlara (ör. CS2) girmeden önce Steam'i kapatıp **`Steam Temasiz`** kısayolundan veya `BASLAT.bat → [3]` ile normal açman önerilir.
-- Mağaza ve Topluluk web sayfalarına dokunulmaz; yalnızca yerel kütüphane ve arkadaş/sohbet pencereleri temalanır.
+Play time and ranks are read from the game page, so for now they only work when Steam itself is in English or Turkish.
+
+## Adding your own costume
+Create a new folder in `temalar/` and put a picture called `ana.jpg` (1920×1080 or larger) in it. The colors are taken from the picture. You can also add `oyun.jpg`, `sol.jpg`, `oyna.webp`, animated `.webm` clips, sounds and an `ayar.json`.
+
+## Notes
+- Before playing competitive games with anti-cheat (such as CS2), close Steam and open it with the **`Steam Unthemed`** shortcut or `START.bat → [3]`.
+- The Store and Community web pages are not themed, only the library and the friends / chat windows.

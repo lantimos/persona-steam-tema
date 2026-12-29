@@ -5,6 +5,20 @@
 import datetime, json, os, re, subprocess, sys, time
 BURASI = os.path.dirname(os.path.abspath(__file__)); GIZLI = {'creationflags': 0x08000000} if os.name == 'nt' else {}
 Y = lambda ad: os.path.join(BURASI, ad); GUNCELLENDI, KAPANDI = 42, 43
+def dil_bul():
+    """Steam'in dili Türkçeyse 'tr', değilse 'en'. dil.txt içine tr ya da en yazılırsa o geçerli."""
+    try:
+        with open(os.path.join(BURASI, 'dil.txt'), encoding='utf-8-sig') as f: a = f.read().strip().lower()[:2]
+        if a in ('tr', 'en'): return a
+    except OSError: pass
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Valve\Steam') as k: a = str(winreg.QueryValueEx(k, 'Language')[0]).lower()
+        if a: return 'tr' if a == 'turkish' else 'en'
+    except (OSError, ImportError): pass
+    try: import ctypes; return 'tr' if ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3ff == 0x1f else 'en'
+    except (AttributeError, OSError, ImportError): return 'en'
+DIL = dil_bul(); cv = lambda tr, en: tr if DIL == 'tr' else en
 def yaz(*a):
     y = Y('nobetci_kayit.txt'); buyuk = os.path.exists(y) and os.path.getsize(y) > 200_000
     with open(y, 'w' if buyuk else 'a', encoding='utf8') as f: f.write(f'{datetime.datetime.now():%d.%m %H:%M:%S} ' + ' '.join(map(str, a)) + '\n')
@@ -80,12 +94,17 @@ def nobet():
             if tekrar[1] < 3: yaz('tema çöktü, yeniden deneniyor', tekrar[1]); time.sleep(5); continue
         if kod != KAPANDI: birak = steam_pid()                                 # elle çıkarıldı ya da olmadı: bu açılışta bir daha deneme
 
-def kisayollar():
-    ps_yol = lambda s: "'" + s.replace("'", "''") + "'"; w = pythonw(); ben = os.path.abspath(__file__)
-    l = [('Startup', 'Steam Tema Nobetcisi', w, f'"{ben}"'), ('Desktop', 'Steam Temali', w, f'"{Y("steam_tema.py")}" --sessiz'), ('Desktop', 'Steam Temasiz', w, f'"{ben}" --temasiz')]
+ADLAR = {'tr': ('Steam Tema Nobetcisi', 'Steam Temali', 'Steam Temasiz'), 'en': ('Steam Theme Watcher', 'Steam Themed', 'Steam Unthemed')}
+def kisayollar(d=None):
+    ps_yol = lambda s: "'" + s.replace("'", "''") + "'"; w = pythonw(); ben = os.path.abspath(__file__); a = ADLAR[d or DIL]
+    l = [('Startup', a[0], w, f'"{ben}"'), ('Desktop', a[1], w, f'"{Y("steam_tema.py")}" --sessiz'), ('Desktop', a[2], w, f'"{ben}" --temasiz')]
     return l, ps_yol
+def kisayol_sil(d):
+    l, _ = kisayollar(d)
+    ps(';'.join(f"Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('{yer}')) '{ad}.lnk') -ErrorAction SilentlyContinue" for yer, ad, _, _ in l))
 def kur():
     if os.path.exists(Y('nobetci.dur')): os.remove(Y('nobetci.dur'))
+    kisayol_sil('en' if DIL == 'tr' else 'tr')                                 # öteki dilde kurulmuşsa çift kısayol kalmasın
     l, q = kisayollar(); ikon = steam_exe() + ',0'; kod = "$w=New-Object -ComObject WScript.Shell;"
     for yer, ad, hedef, arg in l: kod += f"$s=$w.CreateShortcut((Join-Path ([Environment]::GetFolderPath('{yer}')) '{ad}.lnk'));$s.TargetPath={q(hedef)};$s.Arguments={q(arg)};$s.WorkingDirectory={q(BURASI)};$s.IconLocation={q(ikon)};$s.WindowStyle=7;$s.Save();"
     ps(kod); var = [ad for ad, v in zip([x[1] for x in l], durum()) if v]; yaz('kuruldu:', ', '.join(var) or 'HİÇBİRİ')
@@ -94,10 +113,10 @@ def kur():
 def durum():
     l, _ = kisayollar(); return [x.strip() == 'True' for x in ps(';'.join(f"Test-Path (Join-Path ([Environment]::GetFolderPath('{yer}')) '{ad}.lnk')" for yer, ad, _, _ in l)).split()] + [False] * 3
 def kaldir():
-    l, _ = kisayollar(); open(Y('nobetci.dur'), 'w').close()
-    ps(';'.join(f"Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('{yer}')) '{ad}.lnk') -ErrorAction SilentlyContinue" for yer, ad, _, _ in l))
+    open(Y('nobetci.dur'), 'w').close()
+    for x in ADLAR: kisayol_sil(x)
     with open(Y('kurulum.json'), 'w', encoding='utf8') as f: json.dump({'kalici': False, 'kisayollar': []}, f)
-    yaz('kaldırıldı'); print('Tamam. Tema artık kendiliğinden açılmayacak. Steam\'i kapatıp açınca eski haline döner.')
+    yaz('kaldırıldı'); print(cv('Tamam. Tema artık kendiliğinden açılmayacak. Steam\'i kapatıp açınca eski haline döner.', 'Done. The theme will no longer start by itself. Restart Steam and it goes back to normal.'))
 def temasiz():
     exe = steam_exe()
     if acik():
