@@ -83,7 +83,7 @@ def resim(kl, ad):
     for u in ('.jpg', '.jpeg', '.png', '.webp'):
         y = os.path.join(kl, ad + u)
         if os.path.exists(y): return oku(y, True)
-TURLER = {'ana': 'resim', 'oyun': 'resim', 'sol': 'resim', 'oyna': 'resim', 'gecis': 'resim', 'gece': 'resim', 'oyunv': 'oyun.webm', 'anav': 'ana.webm', 'solv': 'sol.webm', 'sis': 'sis.webm', 'ozelv': 'ozel.webm', 'kostum': 'kostum.webm', 'oynav': 'oyna.webm', 'ses_hover': 'ses_hover.wav', 'ses_tik': 'ses_tik.wav', 'ses_oyna': 'ses_oyna.wav', 'ses_kostum': 'ses_kostum.wav', 'ses_bag': 'ses_bag.wav'}
+TURLER = {'ana': 'resim', 'oyun': 'resim', 'sol': 'resim', 'oyna': 'resim', 'gecis': 'resim', 'gece': 'resim', 'oyunv': 'oyun.webm', 'anav': 'ana.webm', 'solv': 'sol.webm', 'sis': 'sis.webm', 'ozelv': 'ozel.webm', 'kostum': 'kostum.webm', 'oynav': 'oyna.webm', 'karanlikv': 'karanlik.webm', 'ses_karanlik': 'ses_karanlik.wav', 'ses_hover': 'ses_hover.wav', 'ses_tik': 'ses_tik.wav', 'ses_oyna': 'ses_oyna.wav', 'ses_kostum': 'ses_kostum.wav', 'ses_bag': 'ses_bag.wav'}
 MIME = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.webm': 'video/webm', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2'}
 def ekler(kl):
     """Sayısı değişen resimler: sol_1, sol_2... ve takvim klasöründeki parçalar."""
@@ -370,6 +370,7 @@ class Pencere(threading.Thread):
                 if e.get('olcum'): soyle('ölçüm', json.dumps(e['olcum'], ensure_ascii=False), sessiz=True)
                 if e.get('bag'): bag_yaz({**bag_oku(), **e['bag']})
                 if e.get('onayIstek'): o.onay_iste(str(e['onayIstek']), s)
+                if e.get('oyuncuIstek'): o.oyuncu_iste(str(e['oyuncuIstek']), s)
                 if e.get('varyasyon') and e['varyasyon'] != o.var:
                     o.varyasyon_degis(e['varyasyon'], s); return True
                 if e.get('ad') and e['ad'] != o.secili: giyen = e['ad']; sakin = time.time() + 1.2; o.sec(e['ad'], s)
@@ -403,6 +404,13 @@ def onay_al(appid):
     l = r.get('rollups') or r.get('recent') or r.get('weeks') or []
     up = sum(int(x.get('recommendations_up') or 0) for x in l); tot = up + sum(int(x.get('recommendations_down') or 0) for x in l)
     return {'y': round(up * 1000 / tot) / 10, 'oy': tot} if tot else {'y': None, 'oy': 0}
+def oyuncu_al(appid):
+    """Oyunu şu an kaç kişi oynuyor (Steam'in açık servisi, anahtar istemez). Sayı yoksa None."""
+    try: r = json_al(f'https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid={appid}').get('response') or {}
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None                          # bu numaranın oyuncu sayısı tutulmuyor
+        raise
+    return int(r['player_count']) if r.get('result') == 1 and 'player_count' in r else None
 def konum_bul():
     """Kabaca nerede olduğunu internet adresinden bulur. Yaklaşık 10 km'ye yuvarlar, diske ve kayda yazmaz."""
     for url in ('https://ipwho.is/?fields=success,latitude,longitude', 'https://free.freeipapi.com/api/json'):
@@ -451,6 +459,16 @@ class Ofis:
             h = kimden.h
             if not s.dur and kimden.hazir and h:
                 try: h.yolla_js(f'window.__zx&&__zx.onay({json.dumps(appid)},{json.dumps(val)})')
+                except HATA: pass
+        threading.Thread(target=cek, daemon=True).start()
+    def oyuncu_iste(s, appid, kimden):
+        if not appid.isdigit(): return
+        def cek():
+            try: val = oyuncu_al(appid)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as e: val = 'hata'; soyle('oyuncu sayısı alınamadı:', str(e)[:100], sessiz=True)
+            h = kimden.h
+            if not s.dur and kimden.hazir and h:
+                try: h.yolla_js(f'window.__zx&&__zx.oyuncu({json.dumps(appid)},{json.dumps(val)})')
                 except HATA: pass
         threading.Thread(target=cek, daemon=True).start()
     def boya(s, ad, siniflar):
@@ -590,7 +608,7 @@ if __name__ == '__main__':
     n = otekileri_kapat() if WIN else 0
     tutulan = tut() if WIN else None
     gunluk = open(os.path.join(BURASI, 'kayit.txt'), 'a' if '--devam' in sys.argv else 'w', encoding='utf8')
-    soyle(f'Başladı, sürüm 26, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
+    soyle(f'Başladı, sürüm 28, no {os.getpid()}' + (' (görünmez)' if SESSIZ else '') + (f', eski kopya kapatıldı: {n}' if n else ''), sessiz=not n)
     if WIN and not os.path.exists(os.path.join(BURASI, 'kurulum.json')):
         r = subprocess.run([sys.executable, os.path.join(BURASI, 'steam_nobetci.pyw'), '--kur'], capture_output=True, text=True, errors='replace', stdin=subprocess.DEVNULL, **GIZLI); soyle('Kalıcı kurulum yapıldı' if not r.returncode else 'Kalıcı kurulum olmadı: ' + r.stderr[-300:])
     try: kod = main()
